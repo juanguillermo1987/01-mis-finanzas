@@ -22,13 +22,13 @@
     {
       "id": 4,
       "prompt": "aprobado, el diseño del registro de gastos está bien. sigue con las tareas",
-      "expected_output": "Con requirements.md y design.md aprobados, crea tasks.md con el template (tareas por fases con Cubre, Diseño, Depende de y Hecha cuando con las pruebas dentro de cada tarea, decisiones pendientes que bloquean tareas y tabla de cobertura) y un log.md vacío; todo requisito está en alguna tarea; no pone decisiones ni resultados en tasks.md; pide aprobación (Puerta 3).",
+      "expected_output": "Con requirements.md y design.md aprobados, crea tasks.md con el template (tareas por fases con Cubre, Diseño, Depende de y Hecha cuando con las pruebas dentro de cada tarea, decisiones pendientes que bloquean tareas y tabla de cobertura) y la sección \"Registro de construcción\" vacía al final; no crea log.md; todo requisito está en alguna tarea; no pone decisiones ni resultados en las tareas; pide aprobación (Puerta 3).",
       "files": []
     },
     {
       "id": 5,
       "prompt": "estoy construyendo la T2 del registro de gastos y decidí guardar el monto como entero en vez de decimal porque evita errores de redondeo. además descubrí que el spec no dice qué pasa si la nota supera 200 caracteres. anótalo",
-      "expected_output": "Agrega al log.md una entrada de Decisión (qué, por qué, alternativa descartada, impacto en el spec) y una de Desvío del spec (sin decidir en silencio: pregunta a Juan), con fecha y número de tarea, lo más reciente arriba; no reescribe el plan en tasks.md.",
+      "expected_output": "Agrega a la sección \"Registro de construcción\" de tasks.md (no crea log.md) una entrada de Decisión (qué, por qué, alternativa descartada, impacto en el spec) y una de Desvío del spec (sin decidir en silencio: pregunta a Juan), con fecha y número de tarea, lo más reciente arriba; no reescribe las tareas del plan.",
       "files": []
     }
   ]
