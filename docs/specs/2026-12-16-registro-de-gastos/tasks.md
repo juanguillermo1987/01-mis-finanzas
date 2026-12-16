@@ -4,7 +4,6 @@
 > Fecha: 2026-12-16
 > Requisitos: `docs/specs/2026-12-16-registro-de-gastos/requirements.md`
 > Diseño: `docs/specs/2026-12-16-registro-de-gastos/design.md`
-> Log de decisiones: `docs/specs/2026-12-16-registro-de-gastos/log.md`
 
 ## Resumen
 
@@ -18,11 +17,12 @@ stack y la moneda aún no están decididos, así que T1 y T2 nacen bloqueadas.
 
 Estados: `[ ]` pendiente · `[~]` en curso · `[x]` hecha · `[!]` bloqueada.
 
-Este archivo es el plan: qué se construye, en qué orden y cuándo está lista
-cada tarea. Lo que pasa mientras se construye (decisiones, desvíos del spec,
-resultado de las pruebas) se anota en `log.md`, citando el número de tarea.
-Durante la construcción solo cambia el estado de las tareas; si el plan
-cambia (una tarea nueva, partida o descartada), se anota el motivo en el log.
+Este archivo tiene dos partes: el plan (las tareas, arriba) y el registro de
+construcción (al final). Durante la construcción, en el plan solo cambia el
+estado de las tareas; si el plan cambia (una tarea nueva, partida o
+descartada), se anota el motivo en el registro. Lo que pasa mientras se
+construye (decisiones, desvíos del spec, resultado de las pruebas) va solo en
+el registro, citando el número de tarea.
 
 Todas las pruebas usan datos inventados (por ejemplo: monto 25000, Comida,
 débito, 2026-12-10), nunca gastos reales de Juan.
@@ -132,7 +132,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
     - R4.6: en cada mes de prueba, suma por categoría = suma por medio de
       pago = total del mes.
     - NF2: con 5.000 gastos de ejemplo, calcular el resumen tarda menos de
-      2 segundos (se anota el tiempo medido en `log.md`).
+      2 segundos (se anota el tiempo medido en el registro de construcción).
 
 ### Fase 3: Pantallas
 
@@ -212,3 +212,10 @@ débito, 2026-12-10), nunca gastos reales de Juan.
 | R5 | T1, T2, T6, T9 |
 | NF1 | T9 |
 | NF2 | T8 |
+
+## Registro de construcción
+
+> Se llena al construir. Solo se agregan entradas, nunca se editan ni se
+> borran. Lo más reciente va arriba. Tipos de entrada: Decisión · Resultado de
+> pruebas · Desvío del spec · Cambio de tareas, cada una con fecha y número de
+> tarea.

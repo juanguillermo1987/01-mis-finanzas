@@ -5,7 +5,7 @@ description: >-
   primero requirements.md (requisitos en notación EARS) y, solo cuando Juan lo
   aprueba, design.md (arquitectura, flujo de datos, interfaces, modelos de
   datos, manejo de errores y estrategia de pruebas) y, con el diseño aprobado,
-  tasks.md (lista de tareas para construirlo) más log.md (registro de
+  tasks.md (lista de tareas para construirlo y, al final, el registro de
   decisiones durante la construcción). Cada fase termina con una puerta de
   aprobación. Usa este skill SIEMPRE que Juan diga "specify", "haz el
   spec de...", "escribe los requisitos de...", "quiero especificar esta
@@ -18,22 +18,23 @@ description: >-
 # Specify: Requirements-First
 
 Este skill convierte una idea de feature en tres documentos que se aprueban
-por separado y en orden, más un log que se llena al construir:
+por separado y en orden:
 
 1. `requirements.md`: **qué** debe hacer el sistema (comportamiento).
 2. `design.md`: **cómo** se va a construir (técnico).
-3. `tasks.md`: **en qué pasos** se construye (plan de tareas).
-4. `log.md`: **qué pasó** al construir (decisiones, desvíos, resultados de
-   pruebas). No se aprueba: es un registro.
+3. `tasks.md`: **en qué pasos** se construye (plan de tareas) y, en una
+   sección al final, **qué pasó** al construir (decisiones, desvíos,
+   resultados de pruebas). Se aprueba el plan; el registro no se aprueba:
+   es un registro.
 
 El orden importa: el diseño se deriva de los requisitos aprobados. Si se
 diseña antes de acordar el comportamiento, el diseño termina decidiendo
 qué hace la feature sin que nadie lo haya decidido. Por eso hay una puerta
 de aprobación entre fases y no se avanza sin un "sí" explícito de Juan.
 
-Alcance: este skill escribe los tres documentos y crea `log.md` vacío. La
-construcción en sí no es parte del skill; solo se describe cómo se anota en
-el log (Fase 3).
+Alcance: este skill escribe los tres documentos y deja vacía la sección
+"Registro de construcción" de `tasks.md`. La construcción en sí no es parte
+del skill; solo se describe cómo se anota en ese registro (Fase 3).
 
 ## Contexto de Juan
 
@@ -53,8 +54,8 @@ cuentas reales.
 
 ## Dónde se guarda
 
-`docs/specs/YYYY-MM-DD-<feature>/requirements.md`, `design.md`, `tasks.md` y
-`log.md`, desde la raíz del proyecto.
+`docs/specs/YYYY-MM-DD-<feature>/requirements.md`, `design.md` y `tasks.md`,
+desde la raíz del proyecto.
 La fecha es la de hoy (el día en que se empieza el spec) y la feature va en
 kebab-case, por ejemplo `docs/specs/2026-12-16-registro-de-gastos/`. Crea las
 carpetas si no existen. La fecha ordena los specs cronológicamente y queda
@@ -130,7 +131,7 @@ Entrega los hallazgos en una lista corta y propone correcciones.
 **Puerta 2.** Presenta un resumen del diseño, indica la ruta y pregunta si
 lo aprueba. Si lo aprueba, pasa a la Fase 3.
 
-### Fase 3: tasks.md y log.md
+### Fase 3: tasks.md
 
 1. Lee `assets/tasks-template.md` y úsalo como estructura.
 2. Convierte el diseño aprobado en tareas ordenadas. Cada tarea es un
@@ -143,20 +144,22 @@ lo aprueba. Si lo aprueba, pasa a la Fase 3.
    EARS cubierto, con datos inventados. No hay fase de pruebas aparte.
 5. Las decisiones pendientes del diseño que bloquean una tarea se listan en
    "Decisiones pendientes que bloquean tareas"; esa tarea nace `[!]`.
-6. Crea `log.md` a partir de `assets/log-template.md`, sin entradas de
-   ejemplo (solo cabecera y enlace a `tasks.md`).
+6. Deja la sección "Registro de construcción" al final de `tasks.md`, vacía
+   y sin entradas de ejemplo (las plantillas de entrada del template van en
+   un comentario que se borra al llenar).
 
 **Puerta 3.** Presenta un resumen (fases, cantidad de tareas, orden y qué
 tareas están bloqueadas), indica la ruta y pregunta si lo aprueba. Al
 aprobarse, el spec queda completo y Juan puede pasar a construir.
 
-**Durante la construcción** (el skill no construye, pero las reglas del log
-aplican a quien lo haga):
+**Durante la construcción** (el skill no construye, pero las reglas del
+registro aplican a quien lo haga):
 
-- En `tasks.md` solo cambia el estado de las tareas. El plan no se reescribe
+- En las tareas de `tasks.md` solo cambia el estado. El plan no se reescribe
   en silencio.
-- Todo lo demás va a `log.md`, solo agregando entradas con fecha y número de
-  tarea, lo más reciente arriba: decisión (con su porqué y la alternativa
+- Todo lo demás va a la sección "Registro de construcción", al final del
+  mismo `tasks.md`, solo agregando entradas con fecha y número de tarea, lo
+  más reciente arriba: decisión (con su porqué y la alternativa
   descartada), resultado de pruebas (tal cual, fallos incluidos), desvío del
   spec y cambio de tareas.
 - Si aparece algo que el spec no cubre, se registra como desvío, se consulta

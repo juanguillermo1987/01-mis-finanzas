@@ -4,7 +4,6 @@
 > Fecha: AAAA-MM-DD
 > Requisitos: `docs/specs/YYYY-MM-DD-[feature]/requirements.md`
 > Diseño: `docs/specs/YYYY-MM-DD-[feature]/design.md`
-> Log de decisiones: `docs/specs/YYYY-MM-DD-[feature]/log.md`
 
 ## Resumen
 
@@ -15,11 +14,12 @@ grueso (por ejemplo: datos, reglas, pantallas).]
 
 Estados: `[ ]` pendiente · `[~]` en curso · `[x]` hecha · `[!]` bloqueada.
 
-Este archivo es el plan: qué se construye, en qué orden y cuándo está lista
-cada tarea. Lo que pasa mientras se construye (decisiones, desvíos del spec,
-resultado de las pruebas) se anota en `log.md`, citando el número de tarea.
-Durante la construcción solo cambia el estado de las tareas; si el plan
-cambia (una tarea nueva, partida o descartada), se anota el motivo en el log.
+Este archivo tiene dos partes: el plan (las tareas, arriba) y el registro de
+construcción (al final). Durante la construcción, en el plan solo cambia el
+estado de las tareas; si el plan cambia (una tarea nueva, partida o
+descartada), se anota el motivo en el registro. Lo que pasa mientras se
+construye (decisiones, desvíos del spec, resultado de las pruebas) va solo en
+el registro, citando el número de tarea.
 
 ## Tareas
 
@@ -59,6 +59,47 @@ cambia (una tarea nueva, partida o descartada), se anota el motivo en el log.
 |-----------|--------|
 | R1 | T1, T2 |
 
+## Registro de construcción
+
+> Se llena al construir; al crear el spec queda vacío. Solo se agregan
+> entradas, nunca se editan ni se borran. Lo más reciente va arriba.
+
+<!--
+Plantillas de entrada (borra este bloque al llenar el registro):
+
+### AAAA-MM-DD · T1 · Decisión
+
+- **Qué se decidió:** [una frase]
+- **Por qué:** [motivo]
+- **Descartado:** [alternativa y por qué no]
+- **Impacto en el spec:** ninguno | [R_ o parte del diseño que hay que corregir]
+
+### AAAA-MM-DD · T1 · Resultado de pruebas
+
+- **Pruebas ejecutadas:** [cuáles, con qué datos inventados]
+- **Resultado:** [pasaron / fallaron, tal cual, con el detalle del fallo]
+- **Estado de la tarea:** [x] hecha | sigue en curso
+
+### AAAA-MM-DD · T2 · Desvío del spec
+
+> Algo que apareció al construir y el spec no cubría. No se decide en
+> silencio: se consulta con Juan.
+
+- **Qué apareció:** [situación no cubierta]
+- **Opciones:** [A y B, con una línea de pros y contras]
+- **Resolución de Juan:** pendiente | [decisión]
+- **Spec corregido:** no aplica | `requirements.md` / `design.md` (qué cambió)
+
+### AAAA-MM-DD · Plan · Cambio de tareas
+
+- **Qué cambió:** [tarea nueva, partida, descartada o reordenada]
+- **Por qué:** [motivo]
+
+Tipos de entrada: Decisión · Resultado de pruebas · Desvío del spec · Cambio
+de tareas. Registra el porqué, no solo el qué; resultados de pruebas tal cual,
+sin suavizar los fallos; datos de ejemplo inventados.
+-->
+
 <!--
 Guía de redacción (borra este bloque al llenar):
 - Una tarea = un resultado que se puede verificar y que quepa en una sesión.
@@ -68,5 +109,6 @@ Guía de redacción (borra este bloque al llenar):
 - Las pruebas van dentro de la tarea que construyen ("Hecha cuando"), no
   como una fase aparte al final.
 - "Hecha cuando" es observable, sin "rápido" ni "adecuado".
-- Aquí no se escriben decisiones ni resultados: van en log.md.
+- En el plan (arriba) no se escriben decisiones ni resultados: van en el
+  registro de construcción, al final.
 -->
