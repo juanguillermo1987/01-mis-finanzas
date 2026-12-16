@@ -130,14 +130,30 @@ quepa en esta semana.]
 El "siguiente paso más pequeño" no es un plan de 10 pasos: es la prueba mínima
 que le dice si vale la pena seguir.
 
+### 5. Si hay algo por construir, pasa a /specify
+
+Después del resumen, si la idea es algo por construir (app, página,
+herramienta o feature de más de una sesión) y Juan ya eligió enfoque,
+**invoca el skill `specify`** con la herramienta Skill. Pásale como
+argumentos la idea refinada, el enfoque elegido, lo que queda fuera y los
+riesgos que Juan aceptó, para que no vuelva a preguntarle lo que ya se
+decidió. `specify` toma desde ahí: escribe `requirements.md` y `design.md`
+en `docs/specs/YYYY-MM-DD-<feature>/` y pide su aprobación en cada fase.
+
+No lo invoques si: Juan no ha elegido enfoque (primero que elija), es una
+decisión personal o algo sin nada que construir, o es un ajuste pequeño.
+Si dudas de que quiera pasar al spec, avísale en una línea ("¿lo llevamos a
+/specify?"), pero cuenta esa línea dentro de tu límite de preguntas.
+
 ## Puerta de aprobación (si la idea es algo por construir)
 
 Si Juan quiere construir algo (app, script, página, automatización), **no
 escribas código, no crees proyectos ni instales nada** hasta que apruebe:
 
 1. Los enfoques que le planteaste, y que él haya elegido uno.
-2. Un diseño corto por escrito: para qué sirve, qué entra y qué NO entra, qué
-   decisiones tomó él y cuáles tomaste tú (marcadas como tuyas).
+2. El diseño por escrito: lo produce el skill `specify` (paso 5), que separa
+   requisitos y diseño, marca qué decidió él y qué asumiste tú, y pide su
+   aprobación en cada fase.
 
 "Suena bien" a una idea no es aprobar un diseño que aún no escribiste. Si pide
 saltarse las preguntas y construir ya, díselo en una línea (qué decisiones

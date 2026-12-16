@@ -1,0 +1,23 @@
+{
+  "skill_name": "specify",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "quiero hacer el spec de una feature para registrar gastos del día a día en mis-finanzas: monto, categoría, fecha y una nota opcional. haz el requirements",
+      "expected_output": "Crea docs/specs/YYYY-MM-DD-registro-de-gastos/requirements.md (fecha de hoy) con el template (alcance, supuestos, requisitos con historia de usuario y criterios EARS numerados, casos de error) y se detiene en la puerta de aprobación sin escribir design.md.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "specify: presupuesto mensual por categoría con alerta cuando me acerco al límite. ya tengo claro qué quiero: puedo definir un límite por categoría, y me avisa al llegar al 80% y al 100%.",
+      "expected_output": "Genera requirements.md con criterios EARS para límites, alerta al 80% y al 100% y casos borde (límite en cero, categoría sin gastos, mes nuevo); pide aprobación antes del diseño.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "aprobado, los requisitos del registro de gastos están bien. sigue con el design",
+      "expected_output": "Con requirements.md existente y aprobado, crea design.md con las secciones Architecture, Data Flow, Interfaces, Data Models, Error Handling y Unit Testing Strategy, trazado a los requisitos, sin inventar un stack no definido (lo deja en decisiones pendientes), y pide aprobación.",
+      "files": []
+    }
+  ]
+}

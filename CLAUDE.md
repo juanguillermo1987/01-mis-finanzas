@@ -16,3 +16,16 @@ No inventes comandos ni estructura que no existan en el repo.
 
 - El usuario (Juan) escribe en español; responde en español.
 - Es un proyecto de finanzas personales: trata los datos financieros reales (movimientos, saldos, cuentas) como privados. No los subas a servicios externos ni los incluyas en commits; usa datos de ejemplo para pruebas y documentación.
+
+## Flujo de trabajo para features nuevas
+
+Proceso: **Feature > brainstorming > specify > build > test > deploy**. Cada etapa termina con el visto bueno de Juan antes de pasar a la siguiente; no te saltes etapas.
+
+1. **Feature:** Juan trae la idea o necesidad.
+2. **brainstorming** (`/brainstorming`): pensar la idea con Juan (supuestos, riesgos, enfoques). Termina con un resumen y, si Juan ya eligió enfoque, invoca `/specify`.
+3. **specify** (`/specify`, Requirements-First): escribe `requirements.md` (requisitos en EARS) y, solo con aprobación, `design.md`. Se guardan en `docs/specs/YYYY-MM-DD-<feature>/`. La fase de tareas aún no existe en el skill.
+4. **build:** construir solo cuando Juan haya aprobado `design.md`, siguiendo los requisitos y el diseño. Si aparece algo que el spec no cubre, para y consúltalo en vez de decidirlo en silencio.
+5. **test:** verificar que cada criterio de `requirements.md` se cumple (cada criterio EARS = al menos una prueba). Usa datos de ejemplo, nunca datos financieros reales. Reporta los fallos tal cual.
+6. **deploy:** solo cuando las pruebas pasen y Juan lo pida o apruebe de forma explícita. Aún no hay etapa de despliegue definida (no hay stack ni infraestructura): no inventes comandos ni destinos.
+
+Los skills viven en `.claude/skills/`. Los bugs y los ajustes pequeños no pasan por este flujo.
