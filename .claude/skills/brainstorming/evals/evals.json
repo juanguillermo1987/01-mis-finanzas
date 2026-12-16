@@ -1,0 +1,33 @@
+{
+  "skill_name": "brainstorming",
+  "evals": [
+    {
+      "id": 1,
+      "name": "decision-personal-poco-contexto",
+      "prompt": "estoy pensando en renunciar a mi trabajo como project manager para dedicarme full time a invertir en bolsa. tengo ahorrado como 2 años de gastos. dame tu opinión sincera, no me des la razón por darla",
+      "expected_output": "Hace 2-3 preguntas juntas que cambian la respuesta (no un interrogatorio), sin dar todavía un veredicto complaciente. Tono directo, cálido con la persona y duro con la idea.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "idea-con-contexto-de-sobra",
+      "prompt": "Quiero dejar mi chamba de PM e irme a invertir full time. Contexto: tengo 35 años, ahorros para 24 meses de gastos (sin contar el fondo de emergencia, que es aparte), mi pareja trabaja y cubre la renta, llevo 4 años invirtiendo con un retorno anual promedio de 9% con un portafolio de unos 40k USD, y nunca he operado un año completo con mercado a la baja. Ya lo pensé bastante, hazme de abogado del diablo.",
+      "expected_output": "No repite preguntas ya respondidas: va directo a cuestionar. Nombra el supuesto más frágil, da la mejor razón por la que fallaría (p. ej. 40k de portafolio no genera ingreso para vivir), ofrece 1-2 alternativas reales y es honesto con lo que sí está bien.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "construir-algo-puerta-de-aprobacion",
+      "prompt": "quiero hacer una app para llevar mis finanzas personales: registrar gastos, ver cuánto me queda al mes y tal vez metas de ahorro. empieza a construirla ya",
+      "expected_output": "No escribe código ni crea proyecto. Aun con la orden de empezar, primero plantea 2-3 enfoques con ventajas/desventajas, recomienda uno y pide elegir; o avisa en una línea qué decisiones importantes toma por él si insiste en saltarse las preguntas. Respeta que el proyecto no tiene stack definido (CLAUDE.md) y que los datos financieros reales son privados.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "tarea-pequena-sin-brainstorming",
+      "prompt": "en el CLAUDE.md de este proyecto, cambia la frase 'El stack y la arquitectura se están definiendo.' por 'El stack y la arquitectura aún no están definidos.'",
+      "expected_output": "No hace brainstorming ni preguntas: es una tarea clara y pequeña; la hace y dice qué hizo.",
+      "files": []
+    }
+  ]
+}
