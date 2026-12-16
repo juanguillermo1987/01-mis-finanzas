@@ -4,8 +4,10 @@ description: >-
   Crea el spec de una feature con el enfoque Requirements-First (estilo Kiro):
   primero requirements.md (requisitos en notación EARS) y, solo cuando Juan lo
   aprueba, design.md (arquitectura, flujo de datos, interfaces, modelos de
-  datos, manejo de errores y estrategia de pruebas). Cada fase termina con una
-  puerta de aprobación. Usa este skill SIEMPRE que Juan diga "specify", "haz el
+  datos, manejo de errores y estrategia de pruebas) y, con el diseño aprobado,
+  tasks.md (lista de tareas para construirlo) más log.md (registro de
+  decisiones durante la construcción). Cada fase termina con una puerta de
+  aprobación. Usa este skill SIEMPRE que Juan diga "specify", "haz el
   spec de...", "escribe los requisitos de...", "quiero especificar esta
   feature", "hagamos requirements y design", "requirements-first", o cuando
   quiera construir una funcionalidad nueva de más de una sesión y necesite
@@ -15,20 +17,23 @@ description: >-
 
 # Specify: Requirements-First
 
-Este skill convierte una idea de feature en dos documentos que se aprueban
-por separado y en orden:
+Este skill convierte una idea de feature en tres documentos que se aprueban
+por separado y en orden, más un log que se llena al construir:
 
 1. `requirements.md`: **qué** debe hacer el sistema (comportamiento).
 2. `design.md`: **cómo** se va a construir (técnico).
+3. `tasks.md`: **en qué pasos** se construye (plan de tareas).
+4. `log.md`: **qué pasó** al construir (decisiones, desvíos, resultados de
+   pruebas). No se aprueba: es un registro.
 
 El orden importa: el diseño se deriva de los requisitos aprobados. Si se
 diseña antes de acordar el comportamiento, el diseño termina decidiendo
 qué hace la feature sin que nadie lo haya decidido. Por eso hay una puerta
 de aprobación entre fases y no se avanza sin un "sí" explícito de Juan.
 
-Alcance actual: solo requirements y design. Todavía no se genera la lista de
-tareas; si Juan la pide, dile que esa fase aún no existe en este skill y
-ofrece mejorarlo después.
+Alcance: este skill escribe los tres documentos y crea `log.md` vacío. La
+construcción en sí no es parte del skill; solo se describe cómo se anota en
+el log (Fase 3).
 
 ## Contexto de Juan
 
@@ -48,8 +53,8 @@ cuentas reales.
 
 ## Dónde se guarda
 
-`docs/specs/YYYY-MM-DD-<feature>/requirements.md` y
-`docs/specs/YYYY-MM-DD-<feature>/design.md`, desde la raíz del proyecto.
+`docs/specs/YYYY-MM-DD-<feature>/requirements.md`, `design.md`, `tasks.md` y
+`log.md`, desde la raíz del proyecto.
 La fecha es la de hoy (el día en que se empieza el spec) y la feature va en
 kebab-case, por ejemplo `docs/specs/2026-12-16-registro-de-gastos/`. Crea las
 carpetas si no existen. La fecha ordena los specs cronológicamente y queda
@@ -123,8 +128,39 @@ Entrega los hallazgos en una lista corta y propone correcciones.
    a "Decisiones pendientes", no se decide en silencio.
 
 **Puerta 2.** Presenta un resumen del diseño, indica la ruta y pregunta si
-lo aprueba. Al aprobarse, el spec queda completo. Recuerda que la fase de
-tareas todavía no está en este skill.
+lo aprueba. Si lo aprueba, pasa a la Fase 3.
+
+### Fase 3: tasks.md y log.md
+
+1. Lee `assets/tasks-template.md` y úsalo como estructura.
+2. Convierte el diseño aprobado en tareas ordenadas. Cada tarea es un
+   resultado verificable que quepa en una sesión; si lleva "y", son dos.
+3. Cada tarea cita los requisitos que cubre (R1.2...), el componente o
+   interfaz del diseño y de qué otras tareas depende. Todo requisito debe
+   aparecer en al menos una tarea y toda tarea debe citar un requisito: si
+   no, falta una tarea o sobra una.
+4. Las pruebas van dentro de cada tarea, en "Hecha cuando": una por criterio
+   EARS cubierto, con datos inventados. No hay fase de pruebas aparte.
+5. Las decisiones pendientes del diseño que bloquean una tarea se listan en
+   "Decisiones pendientes que bloquean tareas"; esa tarea nace `[!]`.
+6. Crea `log.md` a partir de `assets/log-template.md`, sin entradas de
+   ejemplo (solo cabecera y enlace a `tasks.md`).
+
+**Puerta 3.** Presenta un resumen (fases, cantidad de tareas, orden y qué
+tareas están bloqueadas), indica la ruta y pregunta si lo aprueba. Al
+aprobarse, el spec queda completo y Juan puede pasar a construir.
+
+**Durante la construcción** (el skill no construye, pero las reglas del log
+aplican a quien lo haga):
+
+- En `tasks.md` solo cambia el estado de las tareas. El plan no se reescribe
+  en silencio.
+- Todo lo demás va a `log.md`, solo agregando entradas con fecha y número de
+  tarea, lo más reciente arriba: decisión (con su porqué y la alternativa
+  descartada), resultado de pruebas (tal cual, fallos incluidos), desvío del
+  spec y cambio de tareas.
+- Si aparece algo que el spec no cubre, se registra como desvío, se consulta
+  con Juan y, si lo aprueba, se corrige `requirements.md` o `design.md`.
 
 ## Chequeo de calidad antes de cada puerta
 
@@ -137,10 +173,12 @@ Revisa tú mismo, sin mostrarle la lista a Juan:
 - En el diseño: ¿cada requisito está cubierto y cada pieza responde a un
   requisito?
 - ¿Los ejemplos usan datos inventados?
+- En las tareas: ¿cada requisito está en alguna tarea, cada tarea cita un
+  requisito y cada "Hecha cuando" es observable?
 
 ## Cómo cerrar cada turno
 
 Termina con la pregunta de aprobación, sola en su propio párrafo, para que
 Juan sepa exactamente qué está aprobando. Ejemplo: "¿Apruebas los requisitos
-en `docs/specs/2026-12-16-registro-de-gastos/requirements.md` para pasar al diseño, o qué
-cambiarías?"
+en `docs/specs/2026-12-16-registro-de-gastos/requirements.md` para pasar al
+diseño, o qué cambiarías?"

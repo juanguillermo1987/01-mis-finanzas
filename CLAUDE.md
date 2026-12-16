@@ -23,7 +23,7 @@ Proceso: **Feature > brainstorming > specify > build > test > deploy**. Cada eta
 
 1. **Feature:** Juan trae la idea o necesidad.
 2. **brainstorming** (`/brainstorming`): pensar la idea con Juan (supuestos, riesgos, enfoques). Termina con un resumen y, si Juan ya eligió enfoque, invoca `/specify`.
-3. **specify** (`/specify`, Requirements-First): escribe `requirements.md` (requisitos en EARS) y, solo con aprobación, `design.md`. Se guardan en `docs/specs/YYYY-MM-DD-<feature>/`. La fase de tareas aún no existe en el skill.
+3. **specify** (`/specify`, Requirements-First): escribe `requirements.md` (requisitos en EARS) y, solo con aprobación en cada paso, `design.md` y `tasks.md` (lista de tareas), y deja creado `log.md` (registro de decisiones al construir). Se guardan en `docs/specs/YYYY-MM-DD-<feature>/`.
 4. **build:** construir solo cuando Juan haya aprobado `design.md`, siguiendo los requisitos y el diseño. Si aparece algo que el spec no cubre, para y consúltalo en vez de decidirlo en silencio.
 5. **test:** verificar que cada criterio de `requirements.md` se cumple (cada criterio EARS = al menos una prueba). Usa datos de ejemplo, nunca datos financieros reales. Reporta los fallos tal cual.
 6. **deploy:** solo cuando las pruebas pasen y Juan lo pida o apruebe de forma explícita. Aún no hay etapa de despliegue definida (no hay stack ni infraestructura): no inventes comandos ni destinos.

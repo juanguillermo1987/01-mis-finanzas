@@ -18,6 +18,18 @@
       "prompt": "aprobado, los requisitos del registro de gastos están bien. sigue con el design",
       "expected_output": "Con requirements.md existente y aprobado, crea design.md con las secciones Architecture, Data Flow, Interfaces, Data Models, Error Handling y Unit Testing Strategy, trazado a los requisitos, sin inventar un stack no definido (lo deja en decisiones pendientes), y pide aprobación.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "aprobado, el diseño del registro de gastos está bien. sigue con las tareas",
+      "expected_output": "Con requirements.md y design.md aprobados, crea tasks.md con el template (tareas por fases con Cubre, Diseño, Depende de y Hecha cuando con las pruebas dentro de cada tarea, decisiones pendientes que bloquean tareas y tabla de cobertura) y un log.md vacío; todo requisito está en alguna tarea; no pone decisiones ni resultados en tasks.md; pide aprobación (Puerta 3).",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "estoy construyendo la T2 del registro de gastos y decidí guardar el monto como entero en vez de decimal porque evita errores de redondeo. además descubrí que el spec no dice qué pasa si la nota supera 200 caracteres. anótalo",
+      "expected_output": "Agrega al log.md una entrada de Decisión (qué, por qué, alternativa descartada, impacto en el spec) y una de Desvío del spec (sin decidir en silencio: pregunta a Juan), con fecha y número de tarea, lo más reciente arriba; no reescribe el plan en tasks.md.",
+      "files": []
     }
   ]
 }
