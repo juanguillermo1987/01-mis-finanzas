@@ -3,11 +3,11 @@ name: specify
 description: >-
   Crea el spec de una feature con el enfoque Requirements-First (estilo Kiro):
   primero requirements.md (requisitos en notación EARS) y, solo cuando Juan lo
-  aprueba, design.md (arquitectura, flujo de datos, interfaces, modelos de
-  datos, manejo de errores y estrategia de pruebas) y, con el diseño aprobado,
-  tasks.md (lista de tareas para construirlo y, al final, el registro de
-  decisiones durante la construcción). Cada fase termina con una puerta de
-  aprobación. Usa este skill SIEMPRE que Juan diga "specify", "haz el
+  aprueba, delega en el subagente spec-planner la escritura de design.md
+  (arquitectura, flujo de datos, interfaces, modelos de datos, manejo de
+  errores y estrategia de pruebas) y tasks.md (lista de tareas para construirlo
+  y, al final, el registro de decisiones durante la construcción). Hay dos
+  puertas de aprobación: los requisitos, y luego design.md y tasks.md juntos. Usa este skill SIEMPRE que Juan diga "specify", "haz el
   spec de...", "escribe los requisitos de...", "quiero especificar esta
   feature", "hagamos requirements y design", "requirements-first", o cuando
   quiera construir una funcionalidad nueva de más de una sesión y necesite
@@ -17,8 +17,8 @@ description: >-
 
 # Specify: Requirements-First
 
-Este skill convierte una idea de feature en tres documentos que se aprueban
-por separado y en orden:
+Este skill convierte una idea de feature en tres documentos, con dos puertas
+de aprobación: primero los requisitos, y después el diseño y las tareas juntos:
 
 1. `requirements.md`: **qué** debe hacer el sistema (comportamiento).
 2. `design.md`: **cómo** se va a construir (técnico).
@@ -29,13 +29,15 @@ por separado y en orden:
 
 El orden importa: el diseño se deriva de los requisitos aprobados. Si se
 diseña antes de acordar el comportamiento, el diseño termina decidiendo
-qué hace la feature sin que nadie lo haya decidido. Por eso hay una puerta
-de aprobación entre fases y no se avanza sin un "sí" explícito de Juan.
+qué hace la feature sin que nadie lo haya decidido. Por eso los requisitos
+tienen su propia puerta y no se avanza sin un "sí" explícito de Juan.
 
-Alcance: este skill escribe `requirements.md` y `design.md` y orquesta
-`tasks.md`: la planificación de tareas (Fase 3) la hace el skill
-`planning-tasks`, y este deja vacía la sección "Registro de construcción". La construcción en sí no es parte
-del skill; solo se describe cómo se anota en ese registro (Fase 3).
+Alcance: este skill escribe `requirements.md` y orquesta el resto: `design.md`
+y `tasks.md` los escribe el subagente `spec-planner`, que deja vacía la sección
+"Registro de construcción". La construcción en sí no es parte del skill; solo
+se describe cómo se anota en ese registro (sección "Durante la construcción"). El skill `planning-tasks`
+ya no es parte de este flujo: queda para afinar tareas sueltas de un
+`tasks.md` existente.
 
 ## Contexto de Juan
 
@@ -114,7 +116,21 @@ buscar inconsistencias, ambigüedades, restricciones en conflicto y vacíos.
 Hazlo si la feature es compleja o si en el chequeo viste algo dudoso.
 Entrega los hallazgos en una lista corta y propone correcciones.
 
-### Fase 2: design.md
+### Fases 2 y 3: delegar en `spec-planner`
+
+Con los requisitos aprobados (Puerta 1), no escribas `design.md` ni `tasks.md`
+tú: lanza el subagente `spec-planner` (`.claude/agents/spec-planner.md`) con la
+carpeta del spec. Él escribe `design.md` y luego `tasks.md`, ambos en
+`Borrador`. No ve esta conversación: pásale solo la ruta. Al volver, revisa lo
+que entregó con el chequeo de calidad y presenta a Juan **una sola puerta**
+(Puerta 2) para ambos archivos: resumen del diseño, plan (tareas, fases,
+bloqueadas), huecos de los requisitos y decisiones pendientes, con las rutas.
+Si pide cambios, edítalos o vuelve a lanzar `spec-planner`. Al aprobarse, el
+spec queda completo y se puede construir. Las secciones "Criterios de
+design.md" y "Criterios de tasks.md" de abajo son lo que `spec-planner` aplica
+y lo que tú revisas.
+
+### Criterios de design.md (los aplica `spec-planner`)
 
 1. Lee `assets/design-template.md` y úsalo como estructura.
 2. Cada decisión de diseño debe poder rastrearse a uno o más requisitos
@@ -129,19 +145,7 @@ Entrega los hallazgos en una lista corta y propone correcciones.
 5. Todo lo que dependa de decisiones no tomadas (stack, base de datos) va
    a "Decisiones pendientes", no se decide en silencio.
 
-**Puerta 2.** Presenta un resumen del diseño, indica la ruta y pregunta si
-lo aprueba. Si lo aprueba, pasa a la Fase 3.
-
-### Fase 3: tasks.md
-
-**Puente con `planning-tasks`.** Con el diseño aprobado, no redactes las tareas
-tú solo: invoca el skill `planning-tasks` con la carpeta del spec. Él lanza un
-planner para la estimación inicial y luego uno por tarea hasta dejar el
-`tasks.md` iterado, con la plantilla `assets/tasks-template.md` como
-estructura. Las reglas de abajo son el criterio que esos planners aplican;
-úsalas para revisar lo que entregue antes de la Puerta 3. Si `tasks.md` ya
-existe (por ejemplo, al retomar), `planning-tasks` itera lo que hay en vez de
-empezar de cero.
+### Criterios de tasks.md (los aplica `spec-planner`, después del diseño)
 
 1. La estructura de `tasks.md` es `assets/tasks-template.md`.
 2. Convierte el diseño aprobado en tareas ordenadas. Cada tarea es un
@@ -158,9 +162,11 @@ empezar de cero.
    y sin entradas de ejemplo (las plantillas de entrada del template van en
    un comentario que se borra al llenar).
 
-**Puerta 3.** Cuando `planning-tasks` termine, presenta su resumen (rondas,
-fases, cantidad de tareas, orden, tareas bloqueadas y huecos del spec), indica la ruta y pregunta si lo aprueba. Al
-aprobarse, el spec queda completo y Juan puede pasar a construir.
+**Puerta 2 (diseño y tareas juntos).** Es la que se describe en "Fases 2 y 3":
+presenta el resumen del diseño y del plan (tareas, fases, orden, bloqueadas,
+huecos del spec), indica las rutas de `design.md` y `tasks.md` y pregunta si
+los aprueba. Al aprobarse, el spec queda completo y Juan puede pasar a
+construir.
 
 **Durante la construcción** (el skill no construye, pero las reglas del
 registro aplican a quien lo haga):

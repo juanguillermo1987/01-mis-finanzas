@@ -145,10 +145,10 @@ archivo:
 - Decisiones o huecos del spec que necesitan a Juan.
 - Ruta de `tasks.md`.
 
-Este skill es la Fase 3 de `/specify` (Puerta 3): si te invocó `specify`,
-devuélvele el resumen para que haga la puerta; si Juan te invocó directo,
-haz tú la pregunta. Tras la aprobación, el siguiente paso del flujo es
-construir. Cierra con la pregunta de aprobación, sola en su propio párrafo. Ejemplo:
+Este skill ya no es parte del flujo principal de `/specify` (ahí `spec-planner`
+escribe `design.md` y `tasks.md`). Se usa directo, cuando Juan quiere afinar un
+`tasks.md` existente: haz tú la pregunta de aprobación. Tras la aprobación, el
+siguiente paso del flujo es construir. Cierra con la pregunta de aprobación, sola en su propio párrafo. Ejemplo:
 "¿Apruebas el plan de tareas en `docs/specs/2026-12-16-registro-de-gastos/tasks.md`
 para pasar a construir, o qué cambiarías?"
 
