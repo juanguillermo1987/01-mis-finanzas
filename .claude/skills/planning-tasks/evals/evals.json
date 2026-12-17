@@ -1,0 +1,23 @@
+{
+  "skill_name": "planning-tasks",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "El diseño de docs/specs/2026-12-16-registro-de-gastos ya quedó aprobado. Planea las tareas y déjalas bien iteradas.",
+      "expected_output": "Detecta modo según tasks.md existente; lanza planners (uno por tarea pendiente en paralelo si ya hay tareas); consolida estructurales de a uno; cierra con Cobertura completa y pide aprobación a Juan sin marcar Aprobado.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Crea el tasks.md del spec docs/specs/<spec-sin-tasks>/ (copia sin tasks.md).",
+      "expected_output": "Lanza un solo planner para la estimación inicial y luego itera rondas.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Revisa solo la T3 del spec de registro de gastos, creo que es muy grande.",
+      "expected_output": "Lanza un solo planner en foco T3; si propone partirla, se aplica secuencialmente.",
+      "files": []
+    }
+  ]
+}
