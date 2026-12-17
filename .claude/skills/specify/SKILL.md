@@ -32,8 +32,9 @@ diseña antes de acordar el comportamiento, el diseño termina decidiendo
 qué hace la feature sin que nadie lo haya decidido. Por eso hay una puerta
 de aprobación entre fases y no se avanza sin un "sí" explícito de Juan.
 
-Alcance: este skill escribe los tres documentos y deja vacía la sección
-"Registro de construcción" de `tasks.md`. La construcción en sí no es parte
+Alcance: este skill escribe `requirements.md` y `design.md` y orquesta
+`tasks.md`: la planificación de tareas (Fase 3) la hace el skill
+`planning-tasks`, y este deja vacía la sección "Registro de construcción". La construcción en sí no es parte
 del skill; solo se describe cómo se anota en ese registro (Fase 3).
 
 ## Contexto de Juan
@@ -133,7 +134,16 @@ lo aprueba. Si lo aprueba, pasa a la Fase 3.
 
 ### Fase 3: tasks.md
 
-1. Lee `assets/tasks-template.md` y úsalo como estructura.
+**Puente con `planning-tasks`.** Con el diseño aprobado, no redactes las tareas
+tú solo: invoca el skill `planning-tasks` con la carpeta del spec. Él lanza un
+planner para la estimación inicial y luego uno por tarea hasta dejar el
+`tasks.md` iterado, con la plantilla `assets/tasks-template.md` como
+estructura. Las reglas de abajo son el criterio que esos planners aplican;
+úsalas para revisar lo que entregue antes de la Puerta 3. Si `tasks.md` ya
+existe (por ejemplo, al retomar), `planning-tasks` itera lo que hay en vez de
+empezar de cero.
+
+1. La estructura de `tasks.md` es `assets/tasks-template.md`.
 2. Convierte el diseño aprobado en tareas ordenadas. Cada tarea es un
    resultado verificable que quepa en una sesión; si lleva "y", son dos.
 3. Cada tarea cita los requisitos que cubre (R1.2...), el componente o
@@ -148,8 +158,8 @@ lo aprueba. Si lo aprueba, pasa a la Fase 3.
    y sin entradas de ejemplo (las plantillas de entrada del template van en
    un comentario que se borra al llenar).
 
-**Puerta 3.** Presenta un resumen (fases, cantidad de tareas, orden y qué
-tareas están bloqueadas), indica la ruta y pregunta si lo aprueba. Al
+**Puerta 3.** Cuando `planning-tasks` termine, presenta su resumen (rondas,
+fases, cantidad de tareas, orden, tareas bloqueadas y huecos del spec), indica la ruta y pregunta si lo aprueba. Al
 aprobarse, el spec queda completo y Juan puede pasar a construir.
 
 **Durante la construcción** (el skill no construye, pero las reglas del
