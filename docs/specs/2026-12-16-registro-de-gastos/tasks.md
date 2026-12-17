@@ -1,17 +1,20 @@
 # Tareas: Registro de gastos
 
-> Estado: Borrador
+> Estado: Aprobado
 > Fecha: 2026-12-16
 > Requisitos: `docs/specs/2026-12-16-registro-de-gastos/requirements.md`
 > Diseño: `docs/specs/2026-12-16-registro-de-gastos/design.md`
 
 ## Resumen
 
-La construcción se divide en 12 tareas y 3 fases: primero la base y el
+La construcción se divide en 15 tareas y 3 fases: primero la base y el
 almacenamiento (T1-T3), luego las reglas de gastos y el cálculo del resumen
-(T4-T8) y al final las pantallas (T9-T12). Las reglas se construyen antes que
-las pantallas para poder probarlas con datos de ejemplo sin abrir la app. El
-stack y la moneda aún no están decididos, así que T1 y T2 nacen bloqueadas.
+(T4-T8 y T15) y al final las pantallas (T9-T14; T13 y T14 son partes de la
+pantalla de registro). Las reglas se construyen antes que las pantallas para
+poder probarlas con datos de ejemplo sin abrir la app. Orden de construcción
+de las pantallas: T9, T13, T14, T10, T11, T12. El stack (TypeScript y
+Next.js) y la moneda (pesos, sin decimales) ya están decididos; ninguna
+tarea está bloqueada. El almacenamiento concreto se elige al construir T2.
 
 ## Cómo leer este archivo
 
@@ -31,37 +34,49 @@ débito, 2026-12-10), nunca gastos reales de Juan.
 
 ### Fase 1: Base y almacenamiento
 
-- [!] **T1. Dejar creada la base del proyecto, que arranca vacía y guarda solo en el equipo de Juan**
+- [ ] **T1. Dejar creada la base local del proyecto, sin conexión a servicios externos**
   - **Cubre:** R5.3
   - **Diseño:** Architecture (tres capas), decisión "Los datos solo en el equipo de Juan"
-  - **Depende de:** decisión de stack (ver abajo)
+  - **Depende de:** ninguna (stack decidido: TypeScript y Next.js)
   - **Hecha cuando:**
     - La app arranca y muestra una pantalla vacía.
     - Los comandos para instalar, ejecutar, probar y correr un solo test
-      están en `CLAUDE.md` (hoy ese archivo dice que no existen).
-    - R5.3: al usar la app con datos de ejemplo, el monitor de red no muestra
-      ningún envío de datos a servicios externos.
+      están en `CLAUDE.md` (hoy ese archivo dice que no existen) y, al
+      correrlos en un equipo limpio, funcionan; hay al menos una prueba de
+      ejemplo que pasa.
+    - R5.3 (base): al arrancar y cerrar la app, el monitor de red no muestra
+      ningún envío a servicios externos y el proyecto no incluye ningún
+      servicio en la nube configurado. La comprobación con datos de ejemplo
+      se hace en T2.
 
-- [!] **T2. Guardar y leer gastos y categorías en el equipo, informando si el guardado falla**
-  - **Cubre:** R5.1, R5.2
+- [ ] **T2. Guardar y leer gastos y categorías en el equipo, informando si el guardado falla**
+  - **Cubre:** R5.1, R5.2, R5.3
   - **Diseño:** Almacenamiento; Data Models (Gasto y Categoría, monto entero)
-  - **Depende de:** T1; decisión de moneda y decimales
+  - **Depende de:** T1 (moneda resuelta: pesos sin decimales, monto entero)
   - **Hecha cuando:**
-    - R5.1: se guardan 3 gastos de ejemplo y 2 categorías, se cierra y se
-      vuelve a abrir, y los 5 registros siguen ahí con los mismos valores.
+    - R5.1: se guardan 3 gastos de ejemplo (uno con monto 25000) y 2
+      categorías, se cierra el almacenamiento y se vuelve a abrir desde cero
+      (proceso nuevo), y los 5 registros siguen ahí con los mismos valores; el
+      monto se lee como número entero (25000, no 25000.5 ni texto).
     - R5.2: con un fallo simulado de escritura, el almacenamiento devuelve un
       error (no un éxito) y los datos que ya estaban guardados no cambian.
+    - R5.3: al guardar y leer esos 5 registros de ejemplo, el monitor de red
+      no muestra ningún envío de datos a servicios externos.
 
 - [ ] **T3. Ofrecer las categorías iniciales y aplicar las reglas para crear y borrar categorías**
   - **Cubre:** R3.1, R3.2, R3.3, R3.4
   - **Diseño:** Reglas de categorías; interfaz "Crear / eliminar categoría"
   - **Depende de:** T2
   - **Hecha cuando:**
-    - R3.1: en la primera apertura existen las 6 categorías iniciales
-      (Comida, Transporte, Hogar, Salud, Ocio, Otros).
-    - R3.2: crear "Mascotas" la guarda y queda disponible para elegir.
-    - R3.3: crear "" y crear "comida" (ya existe "Comida") son rechazados con
-      su motivo.
+    - R3.1: con un almacenamiento vacío (primera apertura), listar categorías
+      devuelve exactamente las 6 iniciales (Comida, Transporte, Hogar, Salud,
+      Ocio, Otros).
+    - R3.2: crear "Mascotas" la guarda y aparece al listar categorías (la
+      lista que se ofrece al registrar gastos), también tras reabrir el
+      almacenamiento.
+    - R3.3: crear "" y crear "comida" (ya existe "Comida") son rechazados; el
+      error distingue el motivo (nombre vacío / nombre repetido) y la lista
+      de categorías no cambia.
     - R3.4: borrar "Comida" teniendo un gasto de ejemplo en esa categoría es
       impedido con el mensaje de reasignar o borrar primero; borrar una
       categoría sin gastos sí funciona.
@@ -82,24 +97,37 @@ débito, 2026-12-10), nunca gastos reales de Juan.
 - [ ] **T5. Detectar la fecha futura y el posible duplicado, pidiendo confirmación**
   - **Cubre:** R1.6, R1.7
   - **Diseño:** Reglas de gastos; Data Models (regla de duplicado)
-  - **Depende de:** T4
+  - **Depende de:** T2, T4 (el duplicado se busca entre los gastos
+    guardados; en la prueba se insertan directo en el almacenamiento)
   - **Hecha cuando:**
-    - R1.6: un gasto con fecha posterior a hoy queda en espera de
-      confirmación y no se guarda hasta recibirla.
-    - R1.7: guardar dos gastos con igual monto, fecha, categoría y medio de
-      pago avisa del duplicado; se guarda solo si se confirma y no se guarda
-      si se cancela.
+    - R1.6: con "hoy" fijado en 2026-12-10, un gasto fechado 2026-12-11
+      devuelve "requiere confirmación de fecha futura" y no se guarda; uno
+      fechado 2026-12-10 no pide confirmación; con la confirmación dada, la
+      regla lo declara listo para guardar.
+    - R1.7: con un gasto de ejemplo ya guardado (25000, Comida, débito,
+      2026-12-10), otro con los mismos cuatro valores devuelve "posible
+      duplicado" y no se guarda; cambiar solo el monto a 25001 no lo marca;
+      con confirmación dada queda listo para guardar y al cancelar no se
+      guarda (la lista sigue con un solo gasto).
 
-- [ ] **T6. Guardar un gasto con su fecha, y el crédito contado completo en la fecha de compra**
-  - **Cubre:** R1.1, R1.3, R5.2
-  - **Diseño:** Reglas de gastos; interfaz "Guardar gasto"; flujo de datos de
-    registro
+- [ ] **T6. Guardar un gasto exigiendo las confirmaciones de fecha futura o duplicado**
+  - **Cubre:** R1.1, R1.3, R1.6, R1.7, R5.2
+  - **Diseño:** Reglas de gastos; interfaz "Guardar gasto" (entrada:
+    confirmaciones dadas; errores); flujo de datos de registro
   - **Depende de:** T2, T4, T5
   - **Hecha cuando:**
     - R1.1: guardar monto 25000, Comida, débito, 2026-12-10 hace que aparezca
       al listar gastos.
     - R1.3: un gasto de 80000 con crédito el 2026-12-05 queda registrado por
       80000 completos en esa fecha.
+    - R1.6: con "hoy" fijado en 2026-12-10, guardar un gasto fechado
+      2026-12-11 sin confirmación devuelve el error "fecha futura sin
+      confirmar" y no queda guardado; con la confirmación de fecha futura
+      dada, se guarda y aparece al listar.
+    - R1.7: con un gasto ya guardado (25000, Comida, débito, 2026-12-10),
+      guardar otro idéntico sin confirmación devuelve el error "duplicado sin
+      confirmar" y la lista sigue con un solo gasto; con la confirmación de
+      duplicado dada, se guarda y la lista tiene dos.
     - R5.2: con un fallo simulado de guardado se devuelve el error y el gasto
       no queda guardado.
 
@@ -107,111 +135,175 @@ débito, 2026-12-10), nunca gastos reales de Juan.
   - **Cubre:** R2.1, R2.2, R2.3, R2.4
   - **Diseño:** Reglas de gastos; interfaces "Listar gastos" y "Editar /
     eliminar gasto"
-  - **Depende de:** T6
+  - **Depende de:** T4 (editar reutiliza la validación de monto, categoría y
+    medio de pago), T6
   - **Hecha cuando:**
-    - R2.1: con tres gastos de fechas distintas, la lista sale del más
-      reciente al más antiguo con fecha, monto, categoría y medio de pago.
-    - R2.2: editar un gasto con monto 0 es rechazado; con monto válido el
-      cambio queda guardado.
-    - R2.3: eliminar sin confirmar no hace nada; eliminar confirmando lo
-      quita de la lista.
-    - R2.4: sin gastos, la lista devuelve vacío junto con el mensaje de
-      invitación a registrar el primero.
+    - R2.1: con tres gastos de ejemplo de fechas 2026-12-01, 2026-12-10 y
+      2026-12-05, la lista sale en el orden 12-10, 12-05, 12-01, cada uno con
+      fecha, monto, categoría y medio de pago.
+    - R2.2: editar el gasto de 25000 con monto vacío, 0 o -5 es rechazado con
+      el error en el campo "monto"; quitarle la categoría o el medio de pago
+      es rechazado indicando el campo que falta (R1.4 y R1.5 reaplicadas al
+      editar); en todos esos casos el gasto guardado no cambia. Con monto
+      30000 el cambio queda guardado y la lista lo muestra con 30000, también
+      tras reabrir el almacenamiento.
+    - R2.3: eliminar sin confirmar no hace nada (el gasto sigue en la lista);
+      eliminar confirmando lo quita de la lista.
+    - R2.4: sin gastos (también después de eliminar el único que había), la
+      lista devuelve vacío junto con el mensaje de invitación a registrar el
+      primero.
+    - El efecto de editar y eliminar sobre el resumen (parte de R2.2 y R2.3)
+      se prueba en T12 (R4.5).
 
 - [ ] **T8. Calcular el resumen de un mes por categoría y por medio de pago**
-  - **Cubre:** R4.1, R4.2, R4.3, R4.4, R4.6, NF2
+  - **Cubre:** R4.1, R4.2, R4.3, R4.4, R4.6
   - **Diseño:** Cálculo del resumen; interfaz "Resumen del mes"
-  - **Depende de:** T2
+  - **Depende de:** T2 (el gasto de ejemplo se inserta directo en el
+    almacenamiento, no necesita T6)
   - **Hecha cuando:**
-    - R4.1: sin indicar mes, devuelve el mes actual con su total.
-    - R4.2: con gastos de ejemplo en varias categorías y medios, los totales
-      por categoría y por medio de pago coinciden con la suma hecha a mano.
-    - R4.3: pedir otro mes devuelve solo los gastos de ese mes.
-    - R4.4: un mes sin gastos devuelve total 0 y el mensaje de que no hay
-      gastos.
-    - R4.6: en cada mes de prueba, suma por categoría = suma por medio de
-      pago = total del mes.
-    - NF2: con 5.000 gastos de ejemplo, calcular el resumen tarda menos de
-      2 segundos (se anota el tiempo medido en el registro de construcción).
+    - R4.1: con "hoy" fijado en 2026-12-10 y un gasto de 25000 el 2026-12-05,
+      pedir el resumen sin indicar mes devuelve diciembre de 2026 con total
+      25000.
+    - R4.2: con gastos de ejemplo (25000 Comida débito; 80000 Hogar crédito;
+      10000 Comida efectivo, todos en 2026-12), los totales por categoría
+      (Comida 35000, Hogar 80000) y por medio de pago (débito 25000, crédito
+      80000, efectivo 10000) coinciden con la suma hecha a mano.
+    - R4.3: con gastos en 2026-11 y 2026-12, pedir 2026-11 devuelve solo los
+      de noviembre (el de 2026-12-01 y el de 2026-11-30 caen cada uno en su
+      mes).
+    - R4.4: un mes sin gastos devuelve total 0 y el mensaje "No hay gastos
+      este mes".
+    - R4.6: en cada mes de prueba de los casos anteriores, suma por
+      categoría = suma por medio de pago = total del mes.
+
+- [ ] **T15. Medir que el resumen de 5.000 gastos se calcula en menos de 2 segundos**
+  - **Cubre:** NF2
+  - **Diseño:** Cálculo del resumen; decisión "El resumen se calcula al
+    momento" (verificar con 5.000 gastos)
+  - **Depende de:** T2, T8
+  - **Hecha cuando:**
+    - NF2: con 5.000 gastos de ejemplo guardados en el almacenamiento (con
+      montos, categorías y medios variados, en varios meses), leerlos y
+      calcular el resumen de un mes tarda menos de 2 segundos; se anota el
+      tiempo medido en el registro de construcción. Si no cumple, se reporta
+      como desvío y no se da por hecha.
 
 ### Fase 3: Pantallas
 
-- [ ] **T9. Construir la pantalla de registro de gastos**
-  - **Cubre:** R1.1, R1.2, R1.4, R1.5, R1.6, R1.7, R5.2, NF1
+- [ ] **T9. Construir el formulario base de registro de gasto con sus errores por campo**
+  - **Cubre:** R1.1, R1.2, R1.4, R1.5, NF1
   - **Diseño:** Pantalla de registro; flujo de datos de registro
   - **Depende de:** T6
   - **Hecha cuando:**
     - R1.2: al abrir la pantalla, la fecha viene en hoy y se puede cambiar.
-    - R1.1: completar monto, categoría y medio y confirmar deja el gasto en
-      la lista.
-    - R1.4 y R1.5: con monto inválido el error aparece junto al campo
-      "monto"; con categoría o medio sin elegir, el mensaje nombra el campo.
-    - R1.6 y R1.7: la fecha futura y el duplicado muestran su aviso y
-      permiten confirmar o cancelar.
-    - R5.2: con un fallo simulado, se muestra "No se pudo guardar" y los
-      campos conservan lo escrito.
+    - R1.1: completar monto 25000, Comida, débito y confirmar deja el gasto
+      guardado (se comprueba con el listado de las reglas de T6; la pantalla
+      de lista llega en T10).
+    - R1.4 y R1.5: con monto vacío, 0 o -5 el error aparece junto al campo
+      "monto"; con categoría o medio sin elegir, el mensaje nombra el campo
+      ("Falta elegir la categoría" / "el medio de pago").
     - NF1 (prueba manual): registrar un gasto típico toma máximo 10 segundos
       y 4 interacciones, sin contar escribir el monto.
+
+- [ ] **T13. Mostrar en el formulario los avisos de fecha futura y de posible duplicado**
+  - **Cubre:** R1.6, R1.7
+  - **Diseño:** Pantalla de registro (confirmaciones); flujo de datos de registro
+  - **Depende de:** T5, T9
+  - **Hecha cuando:**
+    - R1.6: con una fecha posterior a hoy aparece "La fecha es futura.
+      ¿Guardar igual?"; al confirmar se guarda y al cancelar no se guarda.
+    - R1.7: registrar dos veces monto 25000, Comida, débito, 2026-12-10
+      muestra "Ya hay un gasto igual. ¿Guardar de todos modos?"; al confirmar
+      se guarda y al cancelar no queda un segundo gasto (se comprueba con el
+      listado de las reglas).
+
+- [ ] **T14. Mostrar el aviso de fallo de guardado conservando lo escrito en el formulario**
+  - **Cubre:** R5.2
+  - **Diseño:** Pantalla de registro; tabla de errores ("Falla el guardado")
+  - **Depende de:** T9
+  - **Hecha cuando:**
+    - R5.2: con un fallo simulado de guardado se muestra "No se pudo guardar.
+      Intenta de nuevo", el gasto no queda guardado (según el listado de las
+      reglas) y los campos
+      conservan lo escrito (monto 25000, Comida, débito, 2026-12-10); al
+      reintentar sin fallo se guarda.
 
 - [ ] **T10. Construir la pantalla de lista de gastos**
   - **Cubre:** R2.1, R2.2, R2.3, R2.4
   - **Diseño:** Pantalla de lista
   - **Depende de:** T7
   - **Hecha cuando:**
-    - R2.1: la lista muestra los gastos del más reciente al más antiguo.
-    - R2.2: editar un gasto desde la lista con monto 0 muestra el error; con
-      monto válido actualiza la fila.
-    - R2.3: eliminar pide confirmación y solo quita el gasto si se confirma.
-    - R2.4: sin gastos se ve el mensaje "Registra tu primer gasto".
+    - R2.1: con tres gastos de ejemplo de fechas 2026-12-01, 2026-12-10 y
+      2026-12-05, la lista los muestra en el orden 12-10, 12-05, 12-01, y
+      cada fila muestra fecha, monto, categoría y medio de pago.
+    - R2.2: editar desde la lista el gasto de 25000 con monto 0 muestra
+      "Ingresa un monto mayor que cero" junto al campo y no cambia la fila;
+      con monto 30000 la fila pasa a mostrar 30000.
+    - R2.3: eliminar un gasto pide confirmación; al cancelar la fila sigue en
+      la lista y al confirmar desaparece.
+    - R2.4: sin gastos se ve la lista vacía con el mensaje "Registra tu
+      primer gasto".
 
 - [ ] **T11. Construir la pantalla de categorías**
   - **Cubre:** R3.1, R3.2, R3.3, R3.4
   - **Diseño:** Pantalla de categorías
-  - **Depende de:** T3
+  - **Depende de:** T3, T9 (R3.2 se prueba en el formulario de registro)
   - **Hecha cuando:**
-    - R3.1: en la primera apertura se ven las 6 categorías iniciales.
-    - R3.2: crear "Mascotas" la muestra en la lista y en el formulario de
-      registro.
-    - R3.3: crear "" o "comida" muestra "Ese nombre no es válido o ya
-      existe".
-    - R3.4: borrar una categoría con gastos muestra "Primero reasigna o borra
-      sus gastos".
+    - R3.1: con el almacenamiento vacío (primera apertura) la pantalla
+      muestra exactamente Comida, Transporte, Hogar, Salud, Ocio y Otros.
+    - R3.2: crear "Mascotas" la muestra en la lista de categorías y como
+      opción en el formulario de registro, también tras recargar la app.
+    - R3.3: crear "" y crear "comida" (ya existe "Comida") muestran cada uno
+      "Ese nombre no es válido o ya existe" y la lista no cambia.
+    - R3.4: con un gasto de ejemplo en Comida (25000, débito, 2026-12-10),
+      borrar Comida muestra "Primero reasigna o borra sus gastos" y la
+      categoría sigue en la lista; borrar una categoría sin gastos la quita.
 
 - [ ] **T12. Construir la pantalla de resumen mensual**
-  - **Cubre:** R4.1, R4.2, R4.3, R4.4, R4.5
+  - **Cubre:** R4.1, R4.2, R4.3, R4.4, R4.5, NF2
   - **Diseño:** Pantalla de resumen
-  - **Depende de:** T8, T10
+  - **Depende de:** T8, T9, T10 (R4.5 agrega, edita y elimina gastos desde
+    el formulario y la lista)
   - **Hecha cuando:**
-    - R4.1 y R4.2: al abrirla se ve el mes actual con total, totales por
-      categoría y totales por medio de pago.
-    - R4.3: elegir otro mes muestra el resumen de ese mes.
-    - R4.4: un mes sin gastos muestra total 0 y "No hay gastos este mes".
-    - R4.5: con el resumen abierto, agregar, editar y eliminar un gasto de
-      ejemplo cambia los totales sin hacer nada más.
+    - R4.1 y R4.2: con "hoy" fijado en 2026-12-10 y gastos de ejemplo (25000
+      Comida débito 2026-12-10; 80000 Hogar crédito 2026-12-05), al abrirla
+      se ve diciembre 2026 con total 105000, totales por categoría (Comida
+      25000, Hogar 80000) y por medio de pago (débito 25000, crédito 80000).
+    - R4.3: con un gasto de 12000 Ocio efectivo el 2026-11-20, elegir
+      noviembre 2026 muestra solo ese gasto (total 12000) y no los de
+      diciembre.
+    - R4.4: elegir un mes sin gastos (por ejemplo enero 2026) muestra total 0
+      y "No hay gastos este mes".
+    - R4.5: con el resumen de diciembre abierto, agregar un gasto de 5000
+      (Ocio, efectivo, 2026-12-10) cambia el total a 110000; editarlo a
+      7000 lo cambia a 112000; eliminarlo (confirmando) lo devuelve a
+      105000, siempre sin recargar ni hacer nada más.
+    - NF2 (en la pantalla): con 5.000 gastos de ejemplo, abrir el resumen
+      lo muestra en menos de 2 segundos (se anota el tiempo medido en el
+      registro de construcción).
 
 ## Decisiones pendientes que bloquean tareas
 
 > Se heredan de "Decisiones pendientes" de `design.md`. Una tarea que dependa
 > de una de ellas queda `[!]` hasta que Juan la resuelva.
 
-- Stack (lenguaje, tipo de app, almacenamiento) → bloquea: T1 y, por
-  dependencia, todas las demás (T2 a T12). Solo T1 y T2 están marcadas `[!]`;
-  las otras quedan `[ ]` porque se desbloquean en cadena al construir T1.
-- Moneda y decimales → bloquea: T2 (cómo se guarda el monto) y, al mostrar
-  montos, T8 a T12.
+- Stack: resuelto (TypeScript y Next.js, 2026-12-17). Ya no bloquea T1.
+- Almacenamiento concreto (archivo local, SQLite u otro en el equipo de
+  Juan) → no bloquea; se decide al construir T2 y se anota en el registro.
+- Moneda y decimales: resuelto (pesos, sin decimales; monto entero, 2026-12-17).
 - Exportar a Excel → no bloquea ninguna tarea (fuera de esta versión).
 
 ## Cobertura
 
 | Requisito | Tareas |
 |-----------|--------|
-| R1 | T4, T5, T6, T9 |
+| R1 | T4, T5, T6, T9, T13 |
 | R2 | T7, T10 |
 | R3 | T3, T11 |
 | R4 | T8, T12 |
-| R5 | T1, T2, T6, T9 |
+| R5 | T1, T2, T6, T14 |
 | NF1 | T9 |
-| NF2 | T8 |
+| NF2 | T15, T12 |
 
 ## Registro de construcción
 
@@ -219,3 +311,97 @@ débito, 2026-12-10), nunca gastos reales de Juan.
 > borran. Lo más reciente va arriba. Tipos de entrada: Decisión · Resultado de
 > pruebas · Desvío del spec · Cambio de tareas, cada una con fecha y número de
 > tarea.
+
+- **Decisión (2026-12-17, Plan):** Juan aprobó el plan de 15 tareas tal
+  como está. No se agregaron avisos de fecha futura ni de duplicado al editar
+  (R2.2 sigue con R1.4 y R1.5) ni una prueba de monto con decimales en T4.
+  Impacto en el spec: ninguno.
+- **Cambio de tareas (2026-12-17, T9, T13, T14 y T12):** revisión final.
+  T9, T13 y T14 verificaban "en la lista", pero la pantalla de lista es T10,
+  que se construye después; ahora verifican con el listado de las reglas
+  (T6). En T12 se fijó el gasto de la prueba de R4.5 (5000, Ocio, efectivo,
+  2026-12-10) para no disparar los avisos de R1.6 y R1.7. Aclaración de
+  estado: NF2 queda en T15 (cálculo) y en T12 (pantalla), y el
+  almacenamiento se decide al construir T2 y no bloquea ninguna tarea.
+- **Cambio de tareas (2026-12-17, T8 y T15):** revisión de T8. Cubría 6
+  criterios (R4.1-R4.4, R4.6 y NF2), más del orden de 5. Se parte: T8
+  conserva el cálculo y sus 5 criterios R4 (con datos y totales concretos,
+  "hoy" fijado, y mensaje "No hay gastos este mes"); la nueva T15 toma NF2
+  (medir 5.000 gastos, depende de T2 y T8), que es una medición de rendimiento
+  y no una regla. La cobertura de NF2 pasa de T8 a T15. T8 aclara que no
+  necesita T6. Sin cambios de alcance.
+- **Cambio de tareas (2026-12-17, T12):** revisión de T12. Tamaño correcto
+  (una pantalla, 5 criterios EARS más NF2). NF2 dice "mostrarlo" al abrir el
+  resumen y solo se medía el cálculo (T8); T12 pasa a cubrir también NF2 en la
+  pantalla (5.000 gastos, menos de 2 s) y la Cobertura de NF2 queda T8, T12.
+  Se concretaron las pruebas con datos de ejemplo y "hoy" fijado (totales
+  105000, noviembre 12000, mes vacío, y R4.5 con 110000, 112000 y 105000).
+  Dependencias sin cambios.
+- **Cambio de tareas (2026-12-17, T11):** revisión de T11. Tamaño correcto
+  (una pantalla, 4 criterios) y dependencias correctas (T3 reglas, T9
+  formulario para R3.2). Se concretaron las pruebas con datos de ejemplo:
+  lista exacta de 6 en R3.1, persistencia tras recargar en R3.2, lista sin
+  cambios en R3.3 y gasto de ejemplo en Comida en R3.4 (más borrar una
+  categoría sin gastos). Sin cambios de alcance.
+- **Cambio de tareas (2026-12-17, T7):** revisión de T7. Tamaño correcto (una
+  capa, 4 criterios). R1.4 y R1.5 no se prueban en la capa de guardado (T6),
+  y R2.2 las reaplica al editar: ahora la prueba de R2.2 ejerce monto vacío,
+  0 y -5, y categoría o medio faltante, comprobando que el gasto no cambia; se
+  agregó la dependencia explícita de T4. Se concretaron R2.1 (tres fechas) y
+  R2.4 (también tras eliminar el último). El efecto sobre el resumen queda en
+  T12. Sin cambios de alcance.
+- **Cambio de tareas (2026-12-17, T6):** revisión de T6. La interfaz "Guardar
+  gasto" recibe las confirmaciones dadas y devuelve error si faltan (R1.6,
+  R1.7), pero T6 no las ejercía. T6 pasa a cubrir también R1.6 y R1.7 (5
+  criterios, una sola capa): guardar sin confirmación falla y no guarda; con
+  confirmación guarda. Se cambió el título (sin "y"). Sin cambios de
+  alcance; la cobertura por requisito no cambia (R1 ya incluía T6).
+- **Cambio de tareas (2026-12-17, T5):** revisión de T5. Tamaño correcto
+  (una capa, 2 criterios). Se agregó la dependencia de T2: detectar el
+  duplicado exige leer gastos guardados. Las pruebas se concretaron con
+  "hoy" fijado y datos de ejemplo, y T5 queda como regla de decisión (pide
+  confirmación / listo para guardar); el guardado real tras confirmar se
+  ejerce en T6 y la UI en T13. Sin cambios de alcance.
+- **Cambio de tareas (2026-12-17, T3):** revisión de T3. Tamaño y
+  dependencia correctos (una sola capa, 4 criterios, depende de T2; el gasto
+  de ejemplo de R3.4 se inserta directo en el almacenamiento, no necesita
+  T6). Se concretaron las pruebas de R3.1 (almacenamiento vacío, lista
+  exacta), R3.2 (persiste tras reabrir) y R3.3 (motivo distinguible, lista
+  sin cambios). Sin cambios de alcance.
+- **Cambio de tareas (2026-12-17, T2):** revisión de T2. Tamaño y
+  dependencia correctos (una sola capa, 3 criterios, depende de T1). Se
+  concretó la prueba de R5.1: "cerrar y reabrir" ahora significa reabrir el
+  almacenamiento desde cero y comprobar que el monto vuelve como entero
+  (pesos sin decimales). Sin cambios de alcance.
+- **Cambio de tareas (2026-12-17, T10):** revisión de T10. Tamaño y
+  dependencia correctos (4 criterios, una sola pantalla, depende de T7). Se
+  concretaron sus pruebas "Hecha cuando" con datos de ejemplo (orden de tres
+  fechas, campos de cada fila, monto 0 y 30000, cancelar y confirmar el
+  borrado). Sin cambios de alcance. El efecto de editar y eliminar sobre el
+  resumen (parte de R2.2 y R2.3) se prueba en T12 (R4.5).
+- **Cambio de tareas (2026-12-17, T11 y T12):** revisión completa del plan.
+  T11 y T12 probaban cosas en el formulario de registro (R3.2, R4.5) sin
+  depender de T9; ahora T11 depende de T3 y T9, y T12 de T8, T9 y T10. Además
+  se agregó al Resumen el orden de construcción de las pantallas.
+- **Cambio de tareas (2026-12-17, T9, T13 y T14):** T9 cubría 8 criterios
+  (R1.1, R1.2, R1.4, R1.5, R1.6, R1.7, R5.2, NF1) y era demasiado grande para
+  una sesión. Se parte en tres: T9 conserva el formulario base con errores por
+  campo (R1.1, R1.2, R1.4, R1.5) y NF1 (se mide sobre el flujo típico, sin
+  avisos, por eso queda con el formulario base y no con el fallo); T13 toma
+  los avisos de fecha futura y duplicado (R1.6, R1.7); T14 toma el aviso de
+  fallo de guardado (R5.2). T13 y T14 dependen de T9 (T13 también de T5).
+  Cobertura actualizada.
+- **Decisión (2026-12-17, T2):** Juan confirmó pesos sin decimales; el monto
+  se guarda como entero. T2 pasa de `[!]` a `[ ]`. Impacto en el spec:
+  `design.md` actualizado (decisión de moneda resuelta).
+- **Decisión (2026-12-17, T1 y T2):** Juan aprobó `design.md` y decidió el
+  stack (TypeScript y Next.js) y la moneda (pesos). T1 pasa de `[!]` a `[ ]`.
+  T2 sigue `[!]` hasta resolver los decimales y el almacenamiento concreto.
+  Impacto en el spec: `design.md` actualizado (Estado Aprobado y decisiones
+  resueltas).
+- **Cambio de tareas (2026-12-17, T1 y T2):** T1 no podía probar R5.3 "con
+  datos de ejemplo" porque aún no existe almacenamiento ni pantallas. T1
+  conserva solo la comprobación de arranque sin tráfico externo; la
+  comprobación con datos de ejemplo pasa a T2 (que ahora cubre R5.3). Se
+  quitó la "y" del título de T1 y se exige que los comandos documentados en
+  `CLAUDE.md` funcionen con una prueba de ejemplo.

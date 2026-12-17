@@ -1,6 +1,6 @@
 # Diseño: Registro de gastos
 
-> Estado: Borrador
+> Estado: Aprobado
 > Fecha: 2026-12-16
 > Requisitos: `docs/specs/2026-12-16-registro-de-gastos/requirements.md`
 
@@ -11,21 +11,20 @@ y calculan) y almacenamiento (guarda en el equipo de Juan). Todas las reglas
 viven en un solo lugar, separadas de las pantallas, para poder probarlas con
 datos de ejemplo. El resumen mensual se calcula siempre desde la lista de
 gastos guardados, no se guarda aparte, así nunca queda desactualizado
-(R4.5, R4.6). Cubre R1 a R5 y NF1, NF2. El stack todavía no está definido y se
-decide aparte (ver "Decisiones pendientes"); este diseño no depende de uno en
-particular.
+(R4.5, R4.6). Cubre R1 a R5 y NF1, NF2. El stack es TypeScript y Next.js (ver
+"Decisiones pendientes"); este diseño no depende de detalles de ese stack.
 
 ## Decisiones pendientes
 
-> No se deciden en silencio. Bloquean empezar a construir.
+> No se deciden en silencio. Una decisión pendiente bloquea las tareas que
+> dependen de ella; las que no, se pueden construir.
 
-- **Stack (lenguaje, tipo de app, almacenamiento):** depende de dónde la usará
-  Juan (computador, celular o ambos), una pregunta abierta de los requisitos.
-  Mi recomendación: una app web que corre local, con los datos guardados en tu
-  propio equipo (cumple R5.3); sirve en computador y celular sin instalar
-  nada. Alternativa: app solo de escritorio, más simple pero sin celular.
-- **Moneda y decimales:** si usa decimales cambia cómo se guarda el monto
-  (ver modelo de datos). Pregunta abierta de los requisitos.
+- **Stack: DECIDIDO (2026-12-17, Juan):** TypeScript y Next.js (app web que
+  corre local). **Sigue pendiente el almacenamiento** concreto (por ejemplo
+  archivo local o SQLite en el equipo de Juan; debe cumplir R5.3). Se decide
+  al construir T2.
+- **Moneda: DECIDIDO (2026-12-17, Juan):** pesos, una sola moneda, **sin
+  decimales**: el monto se guarda como número entero.
 - **Exportar a Excel:** fuera de esta versión; solo se deja el diseño listo
   para agregarlo (los datos están en un formato simple).
 
