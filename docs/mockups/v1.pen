@@ -1,0 +1,771 @@
+{
+  "version": "2.17",
+  "children": [
+    {
+      "type": "frame",
+      "id": "fRnfr",
+      "x": 880,
+      "y": 0,
+      "name": "Finanzas - Inicio",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "$surface-primary",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "VvVZe",
+          "name": "Header",
+          "width": "fill_container",
+          "padding": [
+            28,
+            24,
+            16,
+            24
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "yPttP",
+              "name": "Greeting",
+              "layout": "vertical",
+              "gap": 2,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "j378C8",
+                  "name": "Hello",
+                  "fill": "$fg-primary",
+                  "content": "Hola, Ana",
+                  "fontFamily": "Inter",
+                  "fontSize": 22,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "D1hwEf",
+                  "name": "Month",
+                  "fill": "$fg-muted",
+                  "content": "Agosto 2025",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "oueuu",
+              "name": "Avatar",
+              "width": 40,
+              "height": 40,
+              "fill": "$surface-secondary",
+              "cornerRadius": "$r-full",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ibGLz",
+                  "name": "Initial",
+                  "fill": "$fg-primary",
+                  "content": "A",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "sUZRF",
+          "name": "Body",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 16,
+          "padding": [
+            0,
+            24,
+            24,
+            24
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "JYElV",
+              "name": "Balance Tile",
+              "width": "fill_container",
+              "fill": "$surface-inverse",
+              "cornerRadius": "$r-2xl",
+              "layout": "vertical",
+              "gap": 12,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "KIMEt",
+                  "name": "Label",
+                  "fill": "$fg-muted",
+                  "content": "Gastado este mes",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "jBKE6",
+                  "name": "Amount",
+                  "fill": "$fg-inverse",
+                  "content": "$1,284.50",
+                  "fontFamily": "Inter",
+                  "fontSize": 40,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "bFyQ0",
+                  "name": "Trend",
+                  "fill": "#FFFFFF1A",
+                  "cornerRadius": "$r-full",
+                  "gap": 6,
+                  "padding": [
+                    6,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "odlFg",
+                      "name": "Trend Icon",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "trending-up",
+                      "library": "lucide",
+                      "fill": "#8FD0A0"
+                    },
+                    {
+                      "type": "text",
+                      "id": "c6CMUV",
+                      "name": "Trend Label",
+                      "fill": "#C8DBBC",
+                      "content": "+12% vs julio",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "qqZmC",
+              "name": "Grid",
+              "width": "fill_container",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "pQvBl",
+                  "name": "Presupuesto Tile",
+                  "width": "fill_container",
+                  "fill": "$surface-secondary",
+                  "cornerRadius": "$r-2xl",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "TfDfG",
+                      "name": "Label",
+                      "fill": "$fg-secondary",
+                      "content": "Presupuesto",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "kY2Gi",
+                      "name": "Value",
+                      "fill": "$fg-primary",
+                      "content": "68%",
+                      "fontFamily": "Inter",
+                      "fontSize": 26,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "h2nY76",
+                      "name": "Bar Track",
+                      "width": "fill_container",
+                      "height": 8,
+                      "fill": "#FFFFFF80",
+                      "cornerRadius": "$r-full",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "M9O9T",
+                          "name": "Bar Fill",
+                          "width": 68,
+                          "height": 8,
+                          "fill": "$accent-primary",
+                          "cornerRadius": "$r-full"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "me1X2",
+                      "name": "Caption",
+                      "fill": "$fg-secondary",
+                      "content": "$1,284 de $1,900",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZlL1r",
+                  "name": "Categorias Tile",
+                  "width": "fill_container",
+                  "fill": "$surface-secondary",
+                  "cornerRadius": "$r-2xl",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "QQPEX",
+                      "name": "Label",
+                      "fill": "$fg-secondary",
+                      "content": "Top categoría",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "d7Xus",
+                      "name": "Icon Badge",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "$surface-inverse",
+                      "cornerRadius": "$r-xl",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "BHnu1",
+                          "name": "Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "utensils",
+                          "library": "lucide",
+                          "fill": "$fg-inverse"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "IaIt4",
+                      "name": "Value",
+                      "fill": "$fg-primary",
+                      "content": "Comida",
+                      "fontFamily": "Inter",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "mYvk3",
+                      "name": "Caption",
+                      "fill": "$fg-secondary",
+                      "content": "$412 este mes",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "UI78e",
+              "name": "Transacciones Section",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "wKxd5",
+                  "name": "Section Title",
+                  "fill": "$fg-primary",
+                  "content": "Transacciones recientes",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "ISU8p",
+                  "name": "List",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "gvjCa",
+                      "name": "Supermercado",
+                      "width": "fill_container",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": "$r-xl",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0000000a",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        },
+                        "blur": 2
+                      },
+                      "gap": 12,
+                      "padding": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "PtRFR",
+                          "name": "Icon Badge",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "$surface-secondary",
+                          "cornerRadius": "$r-full",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "C8QFE",
+                              "name": "Icon",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "shopping-cart",
+                              "library": "lucide",
+                              "fill": "$fg-primary"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "tM6Ka",
+                          "name": "Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "vSQTd",
+                              "name": "Title",
+                              "fill": "$fg-primary",
+                              "content": "Supermercado",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "D3w5T",
+                              "name": "Time",
+                              "fill": "$fg-muted",
+                              "content": "Hoy, 10:20",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "inpEM",
+                          "name": "Amount",
+                          "fill": "$fg-primary",
+                          "content": "-$54.20",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Z1vOb",
+                      "name": "Gasolina",
+                      "width": "fill_container",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": "$r-xl",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0000000a",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        },
+                        "blur": 2
+                      },
+                      "gap": 12,
+                      "padding": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "V4JjHe",
+                          "name": "Icon Badge",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "$surface-secondary",
+                          "cornerRadius": "$r-full",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "w6BGI",
+                              "name": "Icon",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "car",
+                              "library": "lucide",
+                              "fill": "$fg-primary"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "JdXGH",
+                          "name": "Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "JpipC",
+                              "name": "Title",
+                              "fill": "$fg-primary",
+                              "content": "Gasolina",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "jhy3Y",
+                              "name": "Time",
+                              "fill": "$fg-muted",
+                              "content": "Ayer, 18:05",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "iyeHZ",
+                          "name": "Amount",
+                          "fill": "$fg-primary",
+                          "content": "-$32.00",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "v3g7e",
+                      "name": "Cine",
+                      "width": "fill_container",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": "$r-xl",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0000000a",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        },
+                        "blur": 2
+                      },
+                      "gap": 12,
+                      "padding": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "mndop",
+                          "name": "Icon Badge",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "$surface-secondary",
+                          "cornerRadius": "$r-full",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "b0izZw",
+                              "name": "Icon",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "film",
+                              "library": "lucide",
+                              "fill": "$fg-primary"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "uMMqG",
+                          "name": "Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "WqRPC",
+                              "name": "Title",
+                              "fill": "$fg-primary",
+                              "content": "Cine",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "HqfL9",
+                              "name": "Time",
+                              "fill": "$fg-muted",
+                              "content": "Ayer, 21:15",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "sc6OG",
+                          "name": "Amount",
+                          "fill": "$fg-primary",
+                          "content": "-$18.50",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "w5Gx5",
+                      "name": "Cafetería",
+                      "width": "fill_container",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": "$r-xl",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0000000a",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        },
+                        "blur": 2
+                      },
+                      "gap": 12,
+                      "padding": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "OqHU8",
+                          "name": "Icon Badge",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "$surface-secondary",
+                          "cornerRadius": "$r-full",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "W5Alzl",
+                              "name": "Icon",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "coffee",
+                              "library": "lucide",
+                              "fill": "$fg-primary"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "MCrDj",
+                          "name": "Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ZcZvN",
+                              "name": "Title",
+                              "fill": "$fg-primary",
+                              "content": "Cafetería",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "LjpUp",
+                              "name": "Time",
+                              "fill": "$fg-muted",
+                              "content": "Lun, 09:00",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "wKCWY",
+                          "name": "Amount",
+                          "fill": "$fg-primary",
+                          "content": "-$6.75",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "X7ZpH",
+          "layoutPosition": "absolute",
+          "x": 318,
+          "y": 760,
+          "name": "FAB Add Expense",
+          "width": 56,
+          "height": 56,
+          "fill": "$accent-primary",
+          "cornerRadius": "$r-full",
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#00000033",
+            "offset": {
+              "x": 0,
+              "y": 4
+            },
+            "blur": 12
+          },
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "icon",
+              "id": "qxpZE",
+              "name": "Plus Icon",
+              "width": 24,
+              "height": 24,
+              "icon": "plus",
+              "library": "lucide",
+              "fill": "$fg-inverse"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "surface-primary": {
+      "type": "color",
+      "value": "#F5F3EE"
+    },
+    "surface-secondary": {
+      "type": "color",
+      "value": "#C8DBBC"
+    },
+    "surface-inverse": {
+      "type": "color",
+      "value": "#1B3A28"
+    },
+    "fg-primary": {
+      "type": "color",
+      "value": "#1B3A28"
+    },
+    "fg-secondary": {
+      "type": "color",
+      "value": "#4A6B52"
+    },
+    "fg-muted": {
+      "type": "color",
+      "value": "#7A9A80"
+    },
+    "fg-inverse": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "accent-primary": {
+      "type": "color",
+      "value": "#2D5E3A"
+    },
+    "r-lg": {
+      "type": "number",
+      "value": 8
+    },
+    "r-xl": {
+      "type": "number",
+      "value": 12
+    },
+    "r-2xl": {
+      "type": "number",
+      "value": 16
+    },
+    "r-full": {
+      "type": "number",
+      "value": 9999
+    }
+  },
+  "fileToken": "675475f0-3b2f-4279-87bb-85d7702b59b0"
+}
