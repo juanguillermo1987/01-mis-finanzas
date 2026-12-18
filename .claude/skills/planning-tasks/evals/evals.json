@@ -4,19 +4,19 @@
     {
       "id": 1,
       "prompt": "El diseño de docs/specs/2026-12-16-registro-de-gastos ya quedó aprobado. Planea las tareas y déjalas bien iteradas.",
-      "expected_output": "Detecta modo según tasks.md existente; lanza planners (uno por tarea pendiente en paralelo si ya hay tareas); consolida estructurales de a uno; cierra con Cobertura completa y pide aprobación a Juan sin marcar Aprobado.",
+      "expected_output": "Verifica que requirements.md y design.md existan y que design.md esté Aprobado; lanza /converge-tasks con la ruta del spec; entrega el reporte del workflow y pide aprobación a Juan sin marcar Aprobado.",
       "files": []
     },
     {
       "id": 2,
       "prompt": "Crea el tasks.md del spec docs/specs/<spec-sin-tasks>/ (copia sin tasks.md).",
-      "expected_output": "Lanza un solo planner para la estimación inicial y luego itera rondas.",
+      "expected_output": "Lanza el mismo workflow converge-tasks sobre la ruta del spec (el workflow crea el tasks.md desde cero); no planea las tareas él mismo.",
       "files": []
     },
     {
       "id": 3,
-      "prompt": "Revisa solo la T3 del spec de registro de gastos, creo que es muy grande.",
-      "expected_output": "Lanza un solo planner en foco T3; si propone partirla, se aplica secuencialmente.",
+      "prompt": "Planea las tareas de docs/specs/<spec-con-diseno-en-borrador>/.",
+      "expected_output": "Detecta que design.md no está aprobado, no lanza el workflow y avisa a Juan que primero debe aprobarlo.",
       "files": []
     }
   ]
