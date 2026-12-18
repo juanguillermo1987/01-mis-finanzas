@@ -117,17 +117,19 @@ débito, 2026-12-10), nunca gastos reales de Juan.
   - **Depende de:** T2, T4, T5
   - **Hecha cuando:**
     - R1.1: guardar monto 25000, Comida, débito, 2026-12-10 hace que aparezca
-      al listar gastos.
+      al leer los gastos del almacenamiento (T2; la interfaz de listado llega
+      en T7); guardar un gasto con monto 0 o sin categoría devuelve el error
+      de la validación de T4 y no queda guardado.
     - R1.3: un gasto de 80000 con crédito el 2026-12-05 queda registrado por
       80000 completos en esa fecha.
     - R1.6: con "hoy" fijado en 2026-12-10, guardar un gasto fechado
       2026-12-11 sin confirmación devuelve el error "fecha futura sin
       confirmar" y no queda guardado; con la confirmación de fecha futura
-      dada, se guarda y aparece al listar.
+      dada, se guarda y aparece al leer los gastos guardados.
     - R1.7: con un gasto ya guardado (25000, Comida, débito, 2026-12-10),
       guardar otro idéntico sin confirmación devuelve el error "duplicado sin
-      confirmar" y la lista sigue con un solo gasto; con la confirmación de
-      duplicado dada, se guarda y la lista tiene dos.
+      confirmar" y el almacenamiento sigue con un solo gasto; con la
+      confirmación de duplicado dada, se guarda y quedan dos.
     - R5.2: con un fallo simulado de guardado se devuelve el error y el gasto
       no queda guardado.
 
@@ -208,14 +210,18 @@ débito, 2026-12-10), nunca gastos reales de Juan.
 - [ ] **T13. Mostrar en el formulario los avisos de fecha futura y de posible duplicado**
   - **Cubre:** R1.6, R1.7
   - **Diseño:** Pantalla de registro (confirmaciones); flujo de datos de registro
-  - **Depende de:** T5, T9
+  - **Depende de:** T5, T6 (la pantalla pasa las confirmaciones a "Guardar
+    gasto"), T9
   - **Hecha cuando:**
-    - R1.6: con una fecha posterior a hoy aparece "La fecha es futura.
-      ¿Guardar igual?"; al confirmar se guarda y al cancelar no se guarda.
-    - R1.7: registrar dos veces monto 25000, Comida, débito, 2026-12-10
-      muestra "Ya hay un gasto igual. ¿Guardar de todos modos?"; al confirmar
-      se guarda y al cancelar no queda un segundo gasto (se comprueba con el
-      listado de las reglas).
+    - R1.6: con "hoy" fijado en 2026-12-10, un gasto fechado 2026-12-11
+      (monto 25000, Comida, débito) muestra "La fecha es futura. ¿Guardar
+      igual?"; al confirmar se guarda (aparece en el listado de las reglas)
+      y al cancelar no se guarda; con fecha 2026-12-10 no aparece el aviso.
+    - R1.7: con "hoy" fijado en 2026-12-10, registrar dos veces monto 25000,
+      Comida, débito, 2026-12-10 muestra en el segundo intento "Ya hay un
+      gasto igual. ¿Guardar de todos modos?"; al confirmar se guarda (el
+      listado tiene dos) y al cancelar no queda un segundo gasto (el listado
+      sigue con uno); con monto 25001 no aparece el aviso.
 
 - [ ] **T14. Mostrar el aviso de fallo de guardado conservando lo escrito en el formulario**
   - **Cubre:** R5.2
@@ -238,6 +244,8 @@ débito, 2026-12-10), nunca gastos reales de Juan.
       cada fila muestra fecha, monto, categoría y medio de pago.
     - R2.2: editar desde la lista el gasto de 25000 con monto 0 muestra
       "Ingresa un monto mayor que cero" junto al campo y no cambia la fila;
+      editarlo dejando sin elegir la categoría o el medio de pago muestra
+      "Falta elegir la categoría" / "el medio de pago" y no cambia la fila;
       con monto 30000 la fila pasa a mostrar 30000.
     - R2.3: eliminar un gasto pide confirmación; al cancelar la fila sigue en
       la lista y al confirmar desaparece.
@@ -312,6 +320,20 @@ débito, 2026-12-10), nunca gastos reales de Juan.
 > pruebas · Desvío del spec · Cambio de tareas, cada una con fecha y número de
 > tarea.
 
+- **Cambio de tareas (2026-12-18, T13):** las pruebas se concretaron con
+  "hoy" fijado en 2026-12-10 y se agregaron los casos sin aviso (fecha
+  2026-12-10 y monto 25001), además de comprobar el listado tras confirmar y
+  cancelar. Se agregó la dependencia explícita de T6, porque la pantalla pasa
+  las confirmaciones a "Guardar gasto". Sin cambios de alcance. Queda sin
+  definir el caso de fecha futura y duplicado a la vez: pregunta para Juan.
+- **Cambio de tareas (2026-12-18, T10):** R2.2 exige aplicar R1.4 y R1.5 al
+  editar, pero la prueba de pantalla solo cubría monto 0; se agregó la
+  verificación de categoría o medio de pago sin elegir. Sin cambios de
+  alcance.
+- **Cambio de tareas (2026-12-18, T6):** las pruebas decían "al listar
+  gastos", pero el listado es T7, que depende de T6; ahora leen el
+  almacenamiento (T2). Se agregó que un gasto inválido (monto 0 o sin
+  categoría) no queda guardado. Sin cambios de alcance.
 - **Decisión (2026-12-17, Plan):** Juan aprobó el plan de 15 tareas tal
   como está. No se agregaron avisos de fecha futura ni de duplicado al editar
   (R2.2 sigue con R1.4 y R1.5) ni una prueba de monto con decimales en T4.
