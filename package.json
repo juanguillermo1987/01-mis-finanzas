@@ -1,0 +1,27 @@
+{
+  "name": "01-mis-finanzas",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juanguillermo1987/01-mis-finanzas.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/juanguillermo1987/01-mis-finanzas/issues"
+  },
+  "homepage": "https://github.com/juanguillermo1987/01-mis-finanzas#readme",
+  "devDependencies": {
+    "supabase": "^3.7.0"
+  }
+}
