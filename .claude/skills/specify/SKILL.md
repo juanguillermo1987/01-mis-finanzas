@@ -165,8 +165,10 @@ y lo que tú revisas.
 **Puerta 2 (diseño y tareas juntos).** Es la que se describe en "Fases 2 y 3":
 presenta el resumen del diseño y del plan (tareas, fases, orden, bloqueadas,
 huecos del spec), indica las rutas de `design.md` y `tasks.md` y pregunta si
-los aprueba. Al aprobarse, el spec queda completo y Juan puede pasar a
-construir.
+los aprueba. Al aprobarse, el spec queda completo, pero **no se construye**:
+detente y avisa que está listo. Construir es la Puerta 3 (CLAUDE.md): Juan debe
+pedir la implementación de forma explícita y manual; su "apruebo" a los
+documentos no cuenta como esa orden.
 
 **Durante la construcción** (el skill no construye, pero las reglas del
 registro aplican a quien lo haga):
