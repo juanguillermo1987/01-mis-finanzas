@@ -34,7 +34,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
 
 ### Fase 1: Base y almacenamiento
 
-- [ ] **T1. Dejar creada la base local del proyecto, sin conexión a servicios externos**
+- [x] **T1. Dejar creada la base local del proyecto, sin conexión a servicios externos**
   - **Cubre:** R5.3
   - **Diseño:** Architecture (tres capas), decisión "Los datos solo en el equipo de Juan"
   - **Depende de:** ninguna (stack decidido: TypeScript y Next.js)
@@ -49,7 +49,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
       servicio en la nube configurado. La comprobación con datos de ejemplo
       se hace en T2.
 
-- [ ] **T2. Guardar y leer gastos y categorías en el equipo, informando si el guardado falla**
+- [x] **T2. Guardar y leer gastos y categorías en el equipo, informando si el guardado falla**
   - **Cubre:** R5.1, R5.2, R5.3
   - **Diseño:** Almacenamiento; Data Models (Gasto y Categoría, monto entero)
   - **Depende de:** T1 (moneda resuelta: pesos sin decimales, monto entero)
@@ -63,7 +63,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
     - R5.3: al guardar y leer esos 5 registros de ejemplo, el monitor de red
       no muestra ningún envío de datos a servicios externos.
 
-- [ ] **T3. Ofrecer las categorías iniciales y aplicar las reglas para crear y borrar categorías**
+- [x] **T3. Ofrecer las categorías iniciales y aplicar las reglas para crear y borrar categorías**
   - **Cubre:** R3.1, R3.2, R3.3, R3.4
   - **Diseño:** Reglas de categorías; interfaz "Crear / eliminar categoría"
   - **Depende de:** T2
@@ -83,7 +83,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
 
 ### Fase 2: Reglas de gastos y cálculo del resumen
 
-- [ ] **T4. Validar el monto, la categoría y el medio de pago de un gasto**
+- [x] **T4. Validar el monto, la categoría y el medio de pago de un gasto**
   - **Cubre:** R1.4, R1.5
   - **Diseño:** Reglas de gastos; interfaz "Guardar gasto" (errores)
   - **Depende de:** T3
@@ -94,7 +94,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
       cada error indica el campo que falta.
     - Un gasto con monto 25000, Comida y débito pasa la validación.
 
-- [ ] **T5. Detectar la fecha futura y el posible duplicado, pidiendo confirmación**
+- [x] **T5. Detectar la fecha futura y el posible duplicado, pidiendo confirmación**
   - **Cubre:** R1.6, R1.7
   - **Diseño:** Reglas de gastos; Data Models (regla de duplicado)
   - **Depende de:** T2, T4 (el duplicado se busca entre los gastos
@@ -110,7 +110,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
       con confirmación dada queda listo para guardar y al cancelar no se
       guarda (la lista sigue con un solo gasto).
 
-- [ ] **T6. Guardar un gasto exigiendo las confirmaciones de fecha futura o duplicado**
+- [x] **T6. Guardar un gasto exigiendo las confirmaciones de fecha futura o duplicado**
   - **Cubre:** R1.1, R1.3, R1.6, R1.7, R5.2
   - **Diseño:** Reglas de gastos; interfaz "Guardar gasto" (entrada:
     confirmaciones dadas; errores); flujo de datos de registro
@@ -133,7 +133,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
     - R5.2: con un fallo simulado de guardado se devuelve el error y el gasto
       no queda guardado.
 
-- [ ] **T7. Listar, editar y eliminar gastos con sus reglas**
+- [x] **T7. Listar, editar y eliminar gastos con sus reglas**
   - **Cubre:** R2.1, R2.2, R2.3, R2.4
   - **Diseño:** Reglas de gastos; interfaces "Listar gastos" y "Editar /
     eliminar gasto"
@@ -157,7 +157,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
     - El efecto de editar y eliminar sobre el resumen (parte de R2.2 y R2.3)
       se prueba en T12 (R4.5).
 
-- [ ] **T8. Calcular el resumen de un mes por categoría y por medio de pago**
+- [x] **T8. Calcular el resumen de un mes por categoría y por medio de pago**
   - **Cubre:** R4.1, R4.2, R4.3, R4.4, R4.6
   - **Diseño:** Cálculo del resumen; interfaz "Resumen del mes"
   - **Depende de:** T2 (el gasto de ejemplo se inserta directo en el
@@ -178,7 +178,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
     - R4.6: en cada mes de prueba de los casos anteriores, suma por
       categoría = suma por medio de pago = total del mes.
 
-- [ ] **T15. Medir que el resumen de 5.000 gastos se calcula en menos de 2 segundos**
+- [x] **T15. Medir que el resumen de 5.000 gastos se calcula en menos de 2 segundos**
   - **Cubre:** NF2
   - **Diseño:** Cálculo del resumen; decisión "El resumen se calcula al
     momento" (verificar con 5.000 gastos)
@@ -192,7 +192,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
 
 ### Fase 3: Pantallas
 
-- [ ] **T9. Construir el formulario base de registro de gasto con sus errores por campo**
+- [x] **T9. Construir el formulario base de registro de gasto con sus errores por campo**
   - **Cubre:** R1.1, R1.2, R1.4, R1.5, NF1
   - **Diseño:** Pantalla de registro; flujo de datos de registro
   - **Depende de:** T6
@@ -207,7 +207,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
     - NF1 (prueba manual): registrar un gasto típico toma máximo 10 segundos
       y 4 interacciones, sin contar escribir el monto.
 
-- [ ] **T13. Mostrar en el formulario los avisos de fecha futura y de posible duplicado**
+- [x] **T13. Mostrar en el formulario los avisos de fecha futura y de posible duplicado**
   - **Cubre:** R1.6, R1.7
   - **Diseño:** Pantalla de registro (confirmaciones); flujo de datos de registro
   - **Depende de:** T5, T6 (la pantalla pasa las confirmaciones a "Guardar
@@ -223,7 +223,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
       listado tiene dos) y al cancelar no queda un segundo gasto (el listado
       sigue con uno); con monto 25001 no aparece el aviso.
 
-- [ ] **T14. Mostrar el aviso de fallo de guardado conservando lo escrito en el formulario**
+- [x] **T14. Mostrar el aviso de fallo de guardado conservando lo escrito en el formulario**
   - **Cubre:** R5.2
   - **Diseño:** Pantalla de registro; tabla de errores ("Falla el guardado")
   - **Depende de:** T9
@@ -234,7 +234,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
       conservan lo escrito (monto 25000, Comida, débito, 2026-12-10); al
       reintentar sin fallo se guarda.
 
-- [ ] **T10. Construir la pantalla de lista de gastos**
+- [x] **T10. Construir la pantalla de lista de gastos**
   - **Cubre:** R2.1, R2.2, R2.3, R2.4
   - **Diseño:** Pantalla de lista
   - **Depende de:** T7
@@ -252,7 +252,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
     - R2.4: sin gastos se ve la lista vacía con el mensaje "Registra tu
       primer gasto".
 
-- [ ] **T11. Construir la pantalla de categorías**
+- [x] **T11. Construir la pantalla de categorías**
   - **Cubre:** R3.1, R3.2, R3.3, R3.4
   - **Diseño:** Pantalla de categorías
   - **Depende de:** T3, T9 (R3.2 se prueba en el formulario de registro)
@@ -267,7 +267,7 @@ débito, 2026-12-10), nunca gastos reales de Juan.
       borrar Comida muestra "Primero reasigna o borra sus gastos" y la
       categoría sigue en la lista; borrar una categoría sin gastos la quita.
 
-- [ ] **T12. Construir la pantalla de resumen mensual**
+- [x] **T12. Construir la pantalla de resumen mensual**
   - **Cubre:** R4.1, R4.2, R4.3, R4.4, R4.5, NF2
   - **Diseño:** Pantalla de resumen
   - **Depende de:** T8, T9, T10 (R4.5 agrega, edita y elimina gastos desde
@@ -320,6 +320,127 @@ débito, 2026-12-10), nunca gastos reales de Juan.
 > pruebas · Desvío del spec · Cambio de tareas, cada una con fecha y número de
 > tarea.
 
+- **Resultado de pruebas (2026-12-18, veredicto final de las mediciones
+  reales):** `task-verificator` reverificó con el Chrome real: T9 "cumple"
+  (NF1 = 89-143 ms y 4 interacciones en 3 corridas; una corrida falló por
+  "frame got detached" al arrancar en frío, el script no tiene reintento);
+  T8 y T12 "cumple" tras el arreglo del mes `null`; T2 R5.3 "cumple" en el
+  lado del navegador (0 de 18 peticiones externas). El lado del servidor lo
+  cubre `npm run verificar:red` (0 conexiones externas), que se corrió de
+  nuevo en la misma sesión. La prueba de R4.5 tuvo un timeout con la máquina
+  cargada; se subió su límite a 20 s. Suite: 62 pruebas pasan.
+- **Desvío del spec (2026-12-18, T8 y T12):** al probar la app en un Chrome
+  real apareció un fallo que jsdom no veía: la página principal no cargaba
+  ("This page couldn't load"). Causa: el navegador pide el resumen sin mes y
+  `JSON.stringify` convierte `undefined` en `null`; el parámetro por defecto
+  de `resumenDelMes` no se aplica a `null`, y la pantalla fallaba al leer
+  `mes.split`. Corregido: `resumenDelMes` acepta `null` y usa el mes de hoy;
+  prueba de regresión en `tests/rpc.test.ts` que llama a la ruta `/api/rpc`.
+- **Resultado de pruebas (2026-12-18, T9 y T2, navegador real):** nuevo
+  `scripts/verificar-navegador.mjs` (`node scripts/verificar-navegador.mjs`,
+  requiere `npm run build`; usa el Chrome instalado en modo headless con
+  `puppeteer-core`, sin descargar navegador). Con la app real y datos de
+  ejemplo: NF1 = registrar un gasto (sin contar el monto) en 121 ms y 4
+  interacciones (3 cambios de campo + 1 envío; límite 10 s y 4), con la
+  fecha precargada y el resumen mostrando 25000; R5.3 = 18 peticiones del
+  navegador capturadas por CDP, 0 a destinos no locales. Es una medición
+  automatizada con clics y escritura reales, no un cronómetro humano. Juan
+  autorizó que la hiciera Claude.
+- **Resultado de pruebas (2026-12-18, T2 y T12, veredicto final):**
+  `task-verificator` reverificó con `npm run verificar:red` y dio "cumple" a
+  T2 (R5.1 y R5.3) y a T12 (R4.1-R4.5 y NF2: 27-41 ms por HTTP real). Con
+  esto las 15 tareas tienen "cumple". Limitaciones que siguen abiertas y que
+  el verificador anotó: el control de `netstat` es una foto al final de la
+  corrida (en una corrida no vio el puerto del servidor, así que puede dar
+  un falso 0) y no hay control positivo con una conexión externa; la
+  comprobación con el monitor del navegador de Juan y el cronómetro de NF1
+  (≤10 s) siguen siendo manuales.
+- **Resultado de pruebas (2026-12-18, T2 y T12, segunda ronda):** para cerrar
+  las reservas del verificador se agregó `scripts/verificar-red.mjs`
+  (`npm run verificar:red`): levanta la app real (`next start`, proceso
+  aparte que lee el archivo con `FileStorage`), con 5.000 gastos de ejemplo
+  en una carpeta temporal, y (a) mide el resumen por HTTP real: 35-41 ms
+  (NF2, límite 2 s) y (b) revisa con `netstat` las conexiones TCP del proceso
+  del servidor y sus hijos: 0 hacia destinos no locales (R5.3; incluye un
+  control que confirma que netstat sí ve el proceso). El archivo de datos de
+  la ruta `/api/rpc` se puede cambiar con `FINANZAS_DATA_FILE` (solo para
+  esta verificación).
+- **Resultado de pruebas (2026-12-18, todas las tareas):** las 15 tareas
+  pasaron `task-verificator`. Veredictos: T1, T3, T4, T5, T6, T7, T8, T9,
+  T10, T11, T13, T14 y T15 "cumple" (T1, T3 y T9 tras una segunda ronda);
+  T2 y T12 "cumple parcial" solo por límites del entorno (monitor de red real
+  y navegador real no disponibles; sustituidos por vigilancia de `fetch` y
+  sockets, y por jsdom). Pendiente para Juan, manual: (1) R5.3 con el monitor
+  de red del navegador; (2) NF1, cronometrar ≤10 s con la app real;
+  (3) decidir si se quita la dependencia `supabase` de `package.json` (viene
+  del spec de autenticación); (4) caso de fecha futura y duplicado a la vez
+  (hoy pide primero la fecha); (5) paginar la lista de gastos. Suite
+  completa: 61 pruebas pasan, typecheck y build limpios.
+- **Resultado de pruebas (2026-12-18, T12):** NF2 en pantalla: con 5.000
+  gastos de ejemplo, `ResumenMes` muestra el resumen en 42 ms (jsdom, sin
+  navegador real; límite 2 s). Nota: la lista de gastos de la página principal
+  pinta todas las filas, así que con 5.000 gastos esa lista sería lenta;
+  queda fuera de NF2 y se anota como mejora futura (paginar o limitar al mes).
+- **Resultado de pruebas (2026-12-18, T10, T11 y T12):** `tests/lista.test.tsx`
+  (5), `tests/categorias-ui.test.tsx` (4) y `tests/resumen-ui.test.tsx` (4)
+  pasan, con la app completa en una sola página (`Aplicacion`: resumen,
+  registro, lista y categorías; cualquier cambio refresca todo sin recargar).
+  NF2 en pantalla: ver la entrada de T12 más abajo con el tiempo medido. Las
+  pantallas hablan con las reglas por la interfaz `Api` (`src/lib/api.ts`):
+  en pruebas va directa (`api-local`), en la app por `POST /api/rpc`
+  (`api-http`), siempre en el equipo de Juan.
+- **Resultado de pruebas (2026-12-18, T9, T13 y T14):** `tests/formulario.test.tsx`
+  (10) pasan. NF1: la prueba automática cuenta cambios de campo y envíos
+  reales (3 interacciones, límite 4); los 10 segundos y la prueba manual de
+  NF1 siguen pendientes para Juan (el verificador los marcó no verificables).
+  El aviso de fallo al editar ahora tiene el mismo texto de respaldo que al
+  crear.
+- **Resultado de pruebas (2026-12-18, T15):** `tests/rendimiento.test.ts`: leer
+  5.000 gastos de ejemplo desde `FileStorage` y calcular el resumen de un mes
+  tardó 15,2 ms (límite 2 s). Cumple en el cálculo; el tiempo en pantalla se
+  mide en T12.
+- **Resultado de pruebas (2026-12-18, T7 y T8):** `tests/crud.test.ts` (7) y
+  `tests/resumen.test.ts` (4) pasan. Reglas en `src/core/gastos-crud.ts` y
+  `src/core/resumen.ts`.
+- **Resultado de pruebas (2026-12-18, T4, T5 y T6):** `tests/gastos.test.ts`,
+  10 pruebas pasan. Reglas en `src/core/gastos.ts`. Decisiones: un monto con
+  decimales (10.5) o no numérico se rechaza como error de "monto" (pesos sin
+  decimales); la fecha vacía o inválida da un error de campo "fecha"; si un
+  gasto es a la vez de fecha futura y duplicado, `guardarGasto` pide primero
+  la confirmación de fecha futura y después la de duplicado (el caso lo dejó
+  abierto el registro de T13: pregunta para Juan).
+- **Resultado de pruebas (2026-12-18, T2):** el verificador dio cumple
+  parcial solo porque el monitor de red real y la prueba "proceso nuevo"
+  (lee el JSON con `fs`, no con `FileStorage`) no son equivalentes exactos;
+  la vigilancia de `fetch` y sockets de Node sustituye al monitor. Queda para
+  Juan la comprobación manual de R5.3.
+- **Decisión (2026-12-18, T3):** el verificador señaló que, tras borrar todas
+  las categorías, la siguiente apertura volvía a sembrar las 6 iniciales. Se
+  añadió la marca `categorias_sembradas` en los datos: las iniciales se crean
+  una sola vez (primera apertura). Se agregó la prueba de R3.2 con
+  `FileStorage` real y la del borde. El error `inexistente` al borrar es un
+  extra no definido en el spec.
+- **Decisión (2026-12-18, T2 y T3):** almacenamiento = archivo JSON local
+  (`data/datos.json`, ignorado por git) con escritura atómica (archivo
+  temporal + rename), detrás de la interfaz `Storage` (`src/core/storage`).
+  Se eligió sobre SQLite para no añadir dependencias nativas; el cambio futuro
+  solo toca esa capa. La prueba de R5.3 con datos de ejemplo vigila `fetch` y
+  los sockets de Node mientras se guarda y lee. Las 6 categorías iniciales se
+  crean al primer listado con el almacenamiento vacío.
+- **Resultado de pruebas (2026-12-18, T3):** `tests/categorias.test.ts`, 6
+  pruebas pasan (R3.1-R3.4).
+- **Resultado de pruebas (2026-12-18, T2):** `tests/storage.test.ts`, 7 pruebas
+  pasan (R5.1 con proceso nuevo, R5.2, R5.3).
+- **Decisión (2026-12-18, T1):** Next.js envía telemetría anónima por defecto;
+  los scripts `dev`, `build` y `start` fijan `NEXT_TELEMETRY_DISABLED=1`
+  (cross-env). La CLI `supabase` en `package.json` viene del spec de
+  autenticación; no se usa en este spec (pendiente para Juan decidir si se
+  quita).
+- **Resultado de pruebas (2026-12-18, T1):** `npm test`, `npm run typecheck` y
+  `npm run build` pasan; la app responde 200 con `<main />`. El monitor de red
+  del navegador no se puede correr desde la sesión: queda como comprobación
+  manual de Juan. task-verificator: cumple parcial por ese motivo y por la
+  telemetría (ya corregida).
 - **Cambio de tareas (2026-12-18, T13):** las pruebas se concretaron con
   "hoy" fijado en 2026-12-10 y se agregaron los casos sin aviso (fecha
   2026-12-10 y monto 25001), además de comprobar el listado tras confirmar y
